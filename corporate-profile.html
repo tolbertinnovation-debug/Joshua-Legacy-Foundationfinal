@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Profile - Joshua Legacy Foundation</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .profile-section { padding: 80px 0; }
+        .profile-section h2 { color: var(--blue); margin-bottom: 30px; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 1px; border-left: 5px solid var(--red); padding-left: 20px; }
+        .profile-section h3 { color: var(--red); margin-top: 40px; margin-bottom: 20px; font-size: 1.8rem; }
+        .profile-section h4 { color: var(--gold); margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem; }
+        .profile-card { background: #fff; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 40px; border-top: 4px solid var(--gold); }
+        .scripture-block { background: var(--bg-light); padding: 30px; border-radius: 10px; border-left: 4px solid var(--blue); font-style: italic; margin: 20px 0; }
+        .scripture-ref { font-weight: bold; display: block; margin-top: 10px; color: var(--blue); text-align: right; }
+        .staff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .staff-card { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease; }
+        .staff-card:hover { transform: translateY(-5px); }
+        .staff-card h4 { margin-top: 0; color: var(--blue); }
+        .staff-card .role { font-weight: bold; color: var(--red); display: block; margin-bottom: 15px; font-size: 0.9rem; text-transform: uppercase; }
+        .partner-list { columns: 2; column-gap: 40px; }
+        @media (max-width: 768px) { .partner-list { columns: 1; } }
+        .values-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .value-item { background: var(--bg-light); padding: 20px; border-radius: 8px; }
+        .value-item strong { color: var(--blue); display: block; margin-bottom: 5px; }
+        .strategic-list li { margin-bottom: 15px; padding-left: 10px; }
+        .organization-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .org-card { background: #fff; padding: 25px; border-radius: 10px; border: 1px solid #eee; }
+        .org-card h5 { color: var(--blue); margin-bottom: 10px; font-size: 1.1rem; }
+        .org-card p { font-size: 0.9rem; margin-bottom: 5px; color: #666; }
+    </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="logo">
+        <h1>Joshua Legacy Foundation</h1>
+        <span class="logo-tagline">&#127473;&#127479; Rooted in Culture &middot; Rising in Excellence</span>
+      </div>
+      <ul class="nav-quick">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="corporate-profile.html" class="active">Corporate Profile</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="identity-project.html">Identity Project</a></li>
+        <li><a href="impact.html">Impact</a></li>
+      </ul>
+      <div class="navbar-right">
+        <a href="support.html" class="navbar-donate">&#128157; Donate Now</a>
+        <button class="menu-toggle" id="menuToggleBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation drawer">
+    <div class="drawer-header">
+      <div class="drawer-logo">Joshua Legacy Foundation<span>&#127473;&#127479; Rooted in Culture &middot; Rising in Excellence</span></div>
+      <button class="drawer-close" id="drawerCloseBtn" aria-label="Close navigation">&#10005;</button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="index.html">&#127968; &nbsp;Home</a></li>
+      <li><a href="about.html">&#128101; &nbsp;About Us</a></li>
+      <li><a href="corporate-profile.html" class="active">&#128188; &nbsp;Corporate Profile</a></li>
+      <li><a href="identity-project.html">&#127753; &nbsp;Identity Project</a></li>
+      <li><a href="programs.html">&#127891; &nbsp;Programs</a></li>
+      <li><a href="culture.html">&#127757; &nbsp;Our Culture</a></li>
+      <li><a href="stories.html">&#128214; &nbsp;Stories</a></li>
+      <li><a href="impact.html">&#128202; &nbsp;Impact</a></li>
+      <li><a href="goals.html">&#127919; &nbsp;Our Goals</a></li>
+      <li><a href="support.html">&#128153; &nbsp;Support Us</a></li>
+      <li><a href="get-involved.html">&#9994; &nbsp;Get Involved</a></li>
+      <li><a href="contact.html">&#128236; &nbsp;Contact</a></li>
+      <li><a href="addition.html">&#128221; &nbsp;Program Overview</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header" style="background: linear-gradient(rgba(0,40,85,0.85), rgba(0,40,85,0.85)), url('https://i.ibb.co/svyTxdRd/IMG-20260412-WA0057.jpg') center/cover;">
+    <div class="container">
+      <h1>Corporate Profile & Overview</h1>
+      <p>“Crafting Leaders. Celebrating Culture. Creating transformation.”</p>
+      <p>Building a Community Where leaders are crafted, culture is celebrated, and transformation is created and propelled by Innovation.”</p>
+    </div>
+  </section>
+
+  <section class="profile-section">
+    <div class="container">
+      
+      <!-- INTRODUCTION -->
+      <div class="profile-card">
+        <h2>About Us - An Overview</h2>
+        <p><strong>Introduction to The Joshua Legacy Foundation (TJLF):</strong></p>
+        <p>The Joshua Legacy Foundation (TJLF) is an innovative and transformative youth and leadership development, promotion, restoration, advocacy and empowerment institution planned, incorporated and registered in Liberia in 2020 as a Non-Governmental Organization (NGO) for these strategic purposes.</p>
+        <p>The foundation was established to serve the holistic and sustainable education needs of the general youth population of Liberia with specific emphasis on at-risk street, orphaned, under-privileged and vulnerable children, adolescents and youth in general. Our mandate is defined by designed interventions that will ensure that they acquire the necessary mindset to assume future leadership roles within their respective communities and become empowered wholesome functioning citizens who will be totally involved in the retransformation of the new Liberia, and eventually the West African region.</p>
+        <p>TJLF, also a child rights, specialty educational, history, cultural, heritage, tourism and holistic healthcare development advocate and promoter, will partner with related humanitarian development organizations for development of combined child rights, education and empowerment, holistic healthcare development and African cultural tourism programs for development in Liberia.</p>
+      </div>
+
+      <!-- SPIRITUAL FOUNDATION -->
+      <div class="profile-card fade-in">
+        <h2>2. The Spiritual Foundation and Justification</h2>
+        <p>In July 2018, the Lord gave me a divine vision and revelation for development of an unmatched and spirit-filled leadership generation and brigade that will inherit and lead Liberia into its promised status and position in the global community of nations. This Holy Spirit prepared, transformed and inspired generation, once prepared, will subsequently or resultantly enter the promised land, repossess it from satanic forces, assure that each tribe and group of Liberia is divinely resettled and given their respective inheritance. It is this prepared, transformed and inspired generation that will rebuild the burnt and damaged walls of Liberia in accordance with the biblical instructions written in Habakkuk Chpt. 2: verses 2 and 3.</p>
+        
+        <div class="scripture-block">
+          <p>“Write the Vision and make it plain on tablets, that he may run who reads it. For the vision is yet for an appointed time; But at the end it will speak, and it will not lie; though it tarries, wait for it; because it will surely come, it will not tarry.”</p>
+          <span class="scripture-ref">Habakkuk 2:2-3</span>
+        </div>
+
+        <p>In obedience I wrote down the vision and have since been making it plain for this very time and today The Joshua Legacy Foundation through its Executive Director wants to present the recommended “Implementation and Development Plan” for the Vision as part of its mandate.</p>
+
+        <div class="scripture-block">
+          <p>“Then I said to them, You see the distress that we are in, how Jerusalem lies waste, and its gates are burned with fire. Come and let us build the wall of Jerusalem, that we may no longer be a reproach. And I told them of the hand of my God which had been good upon me, and also of the King’s words that he has spoken to me. So, they said, Let us rise up and build. Then they set their hands to this good work.”</p>
+          <span class="scripture-ref">Nehemiah 2:17-18</span>
+        </div>
+
+        <p>The vision of TJLF Youth and restored Leadership Development Institution and Program is grounded in the above scriptural passages and the accompanying special purpose vehicles, namely the academies, institutions and programs to include a national development education, culture and innovation driven curriculum and agenda designed to provide insight, knowledge, enlightenment and wisdom in an effort to empower the youths and teens within the programs.</p>
+
+        <div class="scripture-block">
+          <p>“Joshua the son of Nun, who stands before you, he shall go in there. Encourage him, He shall cause Israel to inherit it. Moreover, your little ones (youths) and your children, who you say will be victims/preys, who today (at that time) have (had) no knowledge of good and evil, they shall go in there, to them I will give it, and they shall possess it, to purge the land of the generation of men of war.”</p>
+          <span class="scripture-ref">Deuteronomy 1:38-39</span>
+        </div>
+      </div>
+
+      <!-- STEMACH -->
+      <div class="profile-card fade-in">
+        <h2>STEMACH Education & Enlightenment</h2>
+        <p>At the Center of the purposed designed academy and institutional program envisioned to accomplish the above by The Joshua Legacy Foundation is the <strong>“STEMACH Education and Enlightenment System™®”</strong>.</p>
+        <p>This unique educational and enlightenment System is purposely and strategically designed to integrate, promote and implement “Science, Technology, Engineering, Mathematics, Arts, Culture and History” into the main national educational curriculum and agenda of Liberia.</p>
+        <p>The result of this inclusion and integration will be to assist educate, provide insight, enlightenment, identity and prepare our target group (the underprivileged, disadvantaged, orphaned, abused, traumatized and trafficked children/youths of Liberia) to function as totally involved, wholesome and functioning future leaders.</p>
+        <p>TJLF will endeavor, through the Divine Grace of God, to create and integrate “STEMACH Education and Enlightenment System™®”, a comprehensive, state of the art, modern, self-contained, new, wholistic and innovative education and healthcare community System projecting and emphasizing the establishment and maturity of its “Youth and Leadership Development and Restoration Community” by end of FY 2025.</p>
+      </div>
+
+      <!-- STRATEGIC MISSION -->
+      <div class="profile-card fade-in">
+        <h2>The Strategic Mission</h2>
+        <ul class="strategic-list">
+          <li><strong>Education Model:</strong> Develop an effective, result oriented, manageable and sustainable strategic “education development model” that will “locate, transfer, transform and develop Liberian street, orphan, underprivileged, neglected and vulnerable youths and teens into spirit-filled future leadership individuals.</li>
+          <li><strong>Comprehensive Support:</strong> Provide enhance education for “At-risk” orphans by providing basic educational resources (uniforms, stationery, fees, shoes, textbooks, feeding, accommodations, and toiletries).</li>
+          <li><strong>Leadership & Governance:</strong> Provide Leadership Development/Democracy & Governance programs that teach participants how to evaluate and elect their representatives.</li>
+          <li><strong>Medical Facility:</strong> Provide a comprehensive cutting edge modern medical and healthcare facility to cater to the student and community population.</li>
+          <li><strong>Sustainable Green Environment:</strong> Plan, design, construct and operate a “Sustainable Green Environment“ to anchor and house the institutions, academies, and resorts.</li>
+        </ul>
+      </div>
+
+      <!-- CORE VALUES -->
+      <div class="profile-card fade-in">
+        <h2>Core Values</h2>
+        <div class="values-list">
+          <div class="value-item"><strong>Faith and Integrity:</strong> Unwavering faith in divine guidance and integrity in all actions.</div>
+          <div class="value-item"><strong>Cultural Pride:</strong> Honoring ancestral wisdom, traditions, and identity.</div>
+          <div class="value-item"><strong>Youth Empowerment:</strong> Potential of every young person to lead and transform.</div>
+          <div class="value-item"><strong>Innovation:</strong> Fostering creativity through the STEMACH framework.</div>
+          <div class="value-item"><strong>Collaboration:</strong> Building strong partnerships with families and institutions.</div>
+          <div class="value-item"><strong>Sustainability:</strong> Responsible leadership that ensures lasting transformation.</div>
+        </div>
+      </div>
+
+      <!-- PARTNERSHIPS -->
+      <div class="profile-card fade-in">
+        <h2>Strategic Partnerships</h2>
+        <p>TJLF is created to establish strategic educational logistics support partnerships with institutions including:</p>
+        <div class="partner-list">
+          <ul>
+            <li>Liberia Baptist Missionary Educational Convention (LBMEC)</li>
+            <li>Cambridge International School</li>
+            <li>Howard University (Washington, DC)</li>
+            <li>American University (Washington, DC)</li>
+            <li>William R. Tolbert Baptist University (Liberia)</li>
+            <li>Georgia Institute of Technology (USA)</li>
+            <li>Gremlin State University (USA)</li>
+            <li>Johns Hopkins University (USA)</li>
+            <li>University of Oxford (UK)</li>
+            <li>University of Cambridge (UK)</li>
+            <li>London School of Economics (UK)</li>
+            <li>Children Against Force Labor (CAFOL)</li>
+            <li>Cuttington University College (Liberia)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ADMINISTRATION -->
+      <div class="profile-section fade-in">
+        <h2>Interim Administration</h2>
+        <div class="staff-grid">
+          <div class="staff-card">
+            <span class="role">Founder & Executive Director</span>
+            <h4>Winston A. Tolbert</h4>
+            <p>B.A. in Business Administration and Urban Development from American University. 30+ years experience in risk management, planning, and economic consulting.</p>
+          </div>
+          <div class="staff-card">
+            <span class="role">Co-Founder & Hospitality Manager</span>
+            <h4>Mrs. Sylvia Tolbert</h4>
+          </div>
+          <div class="staff-card">
+            <span class="role">Project Coordinator (Manager)</span>
+            <h4>John Okech Magero</h4>
+            <p>20+ years leadership in telecommunications and infrastructure across Kenya, Liberia, and Uganda.</p>
+          </div>
+          <div class="staff-card">
+            <span class="role">Director for Human Rights & Advocacy</span>
+            <h4>Samuel Asa Chenekan</h4>
+            <p>Founder of CAFOL, 30+ years in social justice, child labor protection, and community development.</p>
+          </div>
+          <div class="staff-card">
+            <span class="role">Civil Engineering Operations</span>
+            <h4>S. Benedict Powoe</h4>
+          </div>
+          <div class="staff-card">
+            <span class="role">Financial Systems Advisor</span>
+            <h4>David Garnett</h4>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORGANIZATION DIRECTORY -->
+      <div class="profile-section fade-in">
+        <h2>Partner Organizations Directory</h2>
+        <div class="organization-directory">
+          <div class="org-card">
+            <h5>QuantumXchange LLC</h5>
+            <p>1309 Coffeen Dr., Ste 1200, Sheridan, WY 82801, USA</p>
+            <p>www.quantumxchange.io</p>
+          </div>
+          <div class="org-card">
+            <h5>AfricAir Aviation Services</h5>
+            <p>10350 Richmond Ave, Houston, Texas 77042</p>
+            <p>jay.tolbert@africairflights.com</p>
+          </div>
+          <div class="org-card">
+            <h5>African Finance Regulatory Authority (AFRA)</h5>
+            <p>AFRA Towers, Harare, Zimbabwe</p>
+            <p>www.afra.gov.africa</p>
+          </div>
+          <div class="org-card">
+            <h5>GB Group Global LLC</h5>
+            <p>Washington, DC 20003</p>
+            <p>Attn: Dr. Gloria B. Herndon</p>
+          </div>
+          <div class="org-card">
+            <h5>Garnett & Associates, Inc.</h5>
+            <p>Congo Town, Montserrado, Liberia</p>
+            <p>lawgarnett@yahoo.com</p>
+          </div>
+          <div class="org-card">
+            <h5>Paradise Investment Group (Liberia) Ltd</h5>
+            <p>Sinkor, Monrovia, Liberia</p>
+            <p>www.paradiseinvestmentgroup.com</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Joshua Legacy Foundation</h4>
+          <p class="tagline">"Crafting Leaders. Celebrating Culture. Creating transformation."</p>
+          <div class="social-links">
+            <a href="#">f</a> <a href="#">t</a> <a href="#">i</a> <a href="#">l</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="corporate-profile.html">Corporate Profile</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="culture.html">Our Culture</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> All Rights Reserved &middot; <em>Rooted in Culture. Rising in Excellence.</em> &middot; Powered by Tolbert Innovation Hub</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,792 @@
+.<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformation Stories — Joshua Legacy Foundation</title>
+  <meta name="description"
+    content="Real stories of Liberian youth rising from struggle to leadership — culturally rooted, personally transformed, nationally impactful.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── Enhanced Story Cards ───────────────────── */
+    .story-full-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 3rem;
+      transition: var(--transition);
+    }
+
+    .story-full-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold);
+    }
+
+    .story-full-header {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--red-dark) 100%);
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .story-person-info {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .story-avatar {
+      width: 70px;
+      height: 70px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--dark);
+      font-family: 'Playfair Display', serif;
+      border: 3px solid rgba(255, 255, 255, .3);
+      flex-shrink: 0;
+    }
+
+    .story-name {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .story-origin {
+      color: rgba(255, 255, 255, .7);
+      font-size: 0.85rem;
+    }
+
+    .story-category-large {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .story-journey {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-before,
+    .story-after {
+      padding: 2rem;
+    }
+
+    .story-before {
+      background: #fff8f8;
+      border-right: 1px solid var(--border);
+    }
+
+    .story-after {
+      background: #f0fff4;
+    }
+
+    .story-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      font-size: 1.8rem;
+      color: var(--gold);
+      border-right: 1px solid var(--border);
+    }
+
+    .journey-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .story-before .journey-label {
+      color: var(--red);
+    }
+
+    .story-after .journey-label {
+      color: var(--green);
+    }
+
+    .journey-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .story-full-body {
+      padding: 2.5rem;
+    }
+
+    .story-full-body h3 {
+      color: var(--blue);
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .story-full-body p {
+      font-size: 0.97rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+
+    .story-full-body em {
+      font-style: italic;
+      color: var(--blue);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .story-quote-block {
+      background: var(--blue);
+      border-radius: var(--radius);
+      padding: 1.8rem 2rem;
+      margin: 1.5rem 0;
+      position: relative;
+    }
+
+    .story-quote-block::before {
+      content: '"';
+      position: absolute;
+      top: -5px;
+      left: 16px;
+      font-size: 4rem;
+      color: var(--gold);
+      opacity: 0.3;
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+
+    .story-quote-block p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, .92);
+      margin: 0 0 0.5rem;
+    }
+
+    .story-quote-block .quote-name {
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .story-cultural-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .cultural-tag {
+      background: var(--gold-pale);
+      color: var(--earth);
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .common-thread {
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      color: #fff;
+      margin-top: 4rem;
+    }
+
+    .common-thread h2 {
+      color: var(--gold-light);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .common-thread>p {
+      color: rgba(255, 255, 255, .8);
+      margin-bottom: 1.5rem;
+    }
+
+    .thread-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .thread-item {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+
+    .thread-item .ti-icon {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .thread-item h4 {
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+    }
+
+    .thread-item p {
+      color: rgba(255, 255, 255, .7);
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    @media (max-width: 700px) {
+      .story-journey {
+        grid-template-columns: 1fr;
+      }
+
+      .story-arrow {
+        display: none;
+      }
+
+      .story-before {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    .story-main-img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="logo">
+        <h1>Joshua Legacy Foundation</h1>
+        <span class="logo-tagline">🇱🇷 Rooted in Culture · Rising in Excellence</span>
+      </div>
+      <ul class="nav-quick">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="corporate-profile.html">Corporate Profile</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="stories.html" class="active">Stories</a></li>
+        <li><a href="identity-project.html">Identity Project</a></li>
+        <li><a href="impact.html">Impact</a></li>
+      </ul>
+      <div class="navbar-right">
+        <a href="support.html" class="navbar-donate">💝 Donate Now</a>
+        <button class="menu-toggle" id="menuToggleBtn" aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="navDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+  <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation drawer">
+    <div class="drawer-header">
+      <div class="drawer-logo">Joshua Legacy Foundation<span>🇱🇷 Rooted in Culture · Rising in Excellence</span></div>
+      <button class="drawer-close" id="drawerCloseBtn" aria-label="Close navigation">✕</button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="index.html">🏠 &nbsp;Home</a></li>
+      <li><a href="about.html">👥 &nbsp;About Us</a></li>
+      <li><a href="corporate-profile.html">&#128188; &nbsp;Corporate Profile</a></li>
+      <li><a href="identity-project.html">&#127753; &nbsp;Identity Project</a></li>
+      <li><a href="programs.html">🎓 &nbsp;Programs</a></li>
+      <li><a href="culture.html">🌍 &nbsp;Our Culture</a></li>
+      <li><a href="stories.html" class="active">📖 &nbsp;Stories</a></li>
+      <li><a href="impact.html">📊 &nbsp;Impact</a></li>
+      <li><a href="goals.html">&#127919; &nbsp;Our Goals</a></li>
+      <li><a href="support.html">💙 &nbsp;Support Us</a></li>
+      <li><a href="get-involved.html">✊ &nbsp;Get Involved</a></li>
+      <li><a href="contact.html">📬 &nbsp;Contact</a></li>
+      <li><a href="addition.html">&#128221; &nbsp;Program Overview</a></li>
+      <li class="drawer-donate"><a href="support.html">💝 Donate Now</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <p><strong>📍 Location:</strong> Monrovia, Liberia</p>
+      <p><strong>📧 Email:</strong> info@joshualegacyfoundation.org</p>
+      <p><strong>📞 Phone:</strong> +231 772 257 667</p>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Transformation Stories</span>
+      </nav>
+      <h1>From Struggle to Leadership</h1>
+      <p>These are not charity stories. These are stories of Liberian sons and daughters rising — from hardship to
+        heritage, from the margins to the movement.</p>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="about-section" id="stories-intro">
+    <div class="container">
+      <div class="section-content text-center">
+        <span class="section-label">Voices of Our Vision</span>
+        <h2>The Youth Who Inspired Our Mission</h2>
+        <p>
+          In Liberia, we say: <em style="color:var(--red); font-family:'Playfair Display',serif;">"However long the
+            night, the dawn will break."</em> The Joshua Legacy Foundation was founded because we saw the incredible
+          potential of Liberian youth waiting for that dawn. These are the stories of our founding cohort and the
+          remarkable young people whose resilience inspired the creation of this movement.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES MAIN CONTENT -->
+  <section class="main-content" id="stories-grid">
+    <div class="container">
+
+      <!-- STORY 1: KADIATU -->
+      <div class="story-full-card fade-in" id="story-kadiatu">
+        <div class="story-full-header">
+          <div class="story-person-info">
+            <div class="story-avatar">K</div>
+            <div>
+              <h3 class="story-name">Kadiatu Johnson</h3>
+              <p class="story-origin">📍 Sinkor, Monrovia · Mandingo Heritage · Age 19</p>
+            </div>
+          </div>
+          <span class="story-category-large">Leadership · Cultural Ambassador</span>
+        </div>
+        <div class="story-journey">
+          <div class="story-before">
+            <span class="journey-label">The Challenge</span>
+            <p class="journey-text">Orphaned at 8 after losing both parents. Living on the streets of Sinkor, Monrovia.
+              No access to education. Disconnected from her Mandingo heritage. No one who knew her name, her tribe, or her
+              potential.</p>
+          </div>
+          <div class="story-arrow">→</div>
+          <div class="story-after">
+            <span class="journey-label">The Transformation We Envision</span>
+            <p class="journey-text">Stories like Kadiatu's are why The Joshua Legacy Foundation exists. Through our STEMACH programme, we will help her find her voice, reconnect with her Mandingo roots, and discover a passion for leadership and mathematics. Our goal is to see her return to formal education.</p>
+          </div>
+        </div>
+        <img src="https://i.ibb.co/Z6MfLqFt/d40f7d3c9eec73224b870ab2e3247b04.jpg"
+          alt="Kadiatu — From street to scholar, Monrovia" class="story-main-img" />
+        <div class="story-full-body">
+          <h3>From the Streets of Sinkor to Cultural Pride</h3>
+          <p>
+            Kadiatu was nine years old when the last thread connecting her to safety snapped. Both parents gone. Extended
+            family unable to cope. The streets of Monrovia became her home — dangerous, unpredictable, invisible.
+          </p>
+          <p>
+            Stories like Kadiatu's are why The Joshua Legacy Foundation exists. When our team meets youth like her, we see incredible potential waiting to be unlocked. Youth who have been told — silently, by the world's indifference — that their Mandingo identity is a weakness. That to survive in the city, they need to abandon who they are.
+          </p>
+          <p>
+            Through our STEMACH programme, we will help Kadiatu discover that her Mandingo heritage is not a liability — it is a superpower. She will learn mathematics through traditional counting systems. She will study science through Mandingo agricultural practices. She will find leadership through the stories of Mandingo women who have led their communities for generations.
+          </p>
+          <div class="story-quote-block">
+            <p>"I am waiting for someone to ask me where my family came from. I will tell them I am Mandingo, and I want them to see me not as a street child, but as a future leader. I want to know who I am."</p>
+            <span class="quote-name">— Kadiatu Johnson, Aspiring Youth Leader, Monrovia</span>
+          </div>
+          <p>
+            Kadiatu's story represents the exact impact TJLF aims to achieve across all 15 counties.
+          </p>
+          <div class="story-cultural-tags">
+            <span class="cultural-tag">🌍 Mandingo Heritage</span>
+            <span class="cultural-tag">👑 Women's Leadership</span>
+            <span class="cultural-tag">🎓 STEMACH Education</span>
+            <span class="cultural-tag">📖 Oral Traditions</span>
+            <span class="cultural-tag">🏘️ Montserrado County</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORY 2: SENGBE -->
+      <div class="story-full-card fade-in" id="story-sengbe">
+        <div class="story-full-header">
+          <div class="story-person-info">
+            <div class="story-avatar">S</div>
+            <div>
+              <h3 class="story-name">Sengbe Mensah</h3>
+              <p class="story-origin">📍 Gbarnga, Bong County · Kpelle Heritage · Age 22</p>
+            </div>
+          </div>
+          <span class="story-category-large">Cultural Pride · Heritage Revival</span>
+        </div>
+        <div class="story-journey">
+          <div class="story-before">
+            <span class="journey-label">The Challenge</span>
+            <p class="journey-text">Disconnected from his Kpelle heritage. Ashamed of his tribal background. School
+              dropout. Surrounded by youth who mocked traditional culture. Directionless. Angry. Searching for identity
+              in wrong places.</p>
+          </div>
+          <div class="story-arrow">→</div>
+          <div class="story-after">
+            <span class="journey-label">The Transformation We Envision</span>
+            <p class="journey-text">Stories like Sengbe's are why The Joshua Legacy Foundation exists. Through our Arts & Heritage programme, we will help him document Dan (Gio) oral histories and learn Kpelle traditions. Our goal is to train him to become a community drumming instructor for local youth.</p>
+          </div>
+        </div>
+        <img src="https://i.ibb.co/SDT1cs0Y/Uagadou-aes.jpg" alt="Sengbe — Reclaiming cultural heritage"
+          class="story-main-img" />
+        <div class="story-full-body">
+          <h3>Reclaiming the Heritage He Was Taught to Be Ashamed Of</h3>
+          <p>
+            Sengbe grew up in Gbarnga, Bong County — in the heartland of Kpelle country. But instead of growing up proud,
+            he grew up ashamed. The world around him sent a clear message: traditional African culture was backwards. To
+            be modern was to forget where you came from.
+          </p>
+          <p>
+            By 16, Sengbe had dropped out of school and fallen in with a group of young men who found identity through
+            petty crime and substance abuse. He was losing himself — and Bong County was losing another potential
+            leader.
+          </p>
+          <p>
+            Stories like Sengbe's are why The Joshua Legacy Foundation exists. Through our Arts & Heritage programme, we aim to reach youth like him through community outreach events. When a TJLF facilitator picks up a djembe drum and plays a traditional Kpelle rhythm, something stirs — ancient, familiar, powerful.
+          </p>
+          <div class="story-quote-block">
+            <p>"I thought being African was something to hide. I want the Foundation to show me the Kpelle talking drum tradition — how our ancestors encoded entire messages, histories, and laws into rhythm. I want to uncover my history and know that my people are brilliant."</p>
+            <span class="quote-name">— Sengbe Mensah, Aspiring Youth Leader, Bong County</span>
+          </div>
+          <p>
+            Our vision is to see Sengbe train to teach traditional drumming to youth in Gbarnga. We hope to support him in building a digital archive of Kpelle and Dan (Gio) oral histories — a project to ensure elders are recorded before their stories are lost forever.
+          </p>
+          <div class="story-cultural-tags">
+            <span class="cultural-tag">🥁 Kpelle Drumming</span>
+            <span class="cultural-tag">🎭 Gio (Dan) Heritage</span>
+            <span class="cultural-tag">📱 Digital Archiving</span>
+            <span class="cultural-tag">🌍 Cultural Revival</span>
+            <span class="cultural-tag">🏘️ Bong County</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORY 3: MAFORIE -->
+      <div class="story-full-card fade-in" id="story-maforie">
+        <div class="story-full-header">
+          <div class="story-person-info">
+            <div class="story-avatar">M</div>
+            <div>
+              <h3 class="story-name">Maforie Keller</h3>
+              <p class="story-origin">📍 Buchanan, Grand Bassa County · Bassa Heritage · Age 21</p>
+            </div>
+          </div>
+          <span class="story-category-large">Breaking the Cycle · Healthcare</span>
+        </div>
+        <div class="story-journey">
+          <div class="story-before">
+            <span class="journey-label">The Challenge</span>
+            <p class="journey-text">Orphaned domestic worker at age 11 in Buchanan. Could not read or write in any
+              language. No knowledge of her Bassa cultural heritage. No healthcare access. No vision for her future
+              beyond survival.</p>
+          </div>
+          <div class="story-arrow">→</div>
+          <div class="story-after">
+            <span class="journey-label">The Transformation We Envision</span>
+            <p class="journey-text">Stories like Maforie's are why The Joshua Legacy Foundation exists. Through our youth health awareness group, we will help her explore Bassa traditional wellness practices. Our goal is to support her application for nursing school in Monrovia with aspirations to serve Grand Bassa County as a community health nurse.</p>
+          </div>
+        </div>
+        <div class="story-full-body">
+          <h3>From Domestic Servant to Healer of Her County</h3>
+          <p>
+            Maforie was eleven when she was sent from her village outside Buchanan to work in a household in the city.
+            Orphaned and with no adult advocates, she cleaned houses, cooked meals, and fetched water from before dawn
+            until after dark. She had never attended school. She could not read a single word.
+          </p>
+          <p>
+            Stories like Maforie's are why The Joshua Legacy Foundation exists. Through our Child Rights and Advocacy programme — led by Director Samuel Chenekan, whose life mission is finding children exactly like her — we aim to find not just suffering children, but determined, brilliant young people whose spirits the world has not yet managed to break.
+          </p>
+          <p>
+            Through our programme, Maforie will learn to read in English — defying every expectation. Our Cultural Heritage sessions will introduce her to the Bassa people — their history, their healing traditions, their governance structures, their proverbs. She will learn that her ancestors had been healers, leaders, and builders.
+          </p>
+          <div class="story-quote-block">
+            <p>"I want to learn that the Bassa people had traditional medicine women — women who healed communities for generations. I want to understand that healing is in my blood. I want TJLF to help me remember the direction I was always supposed to go."</p>
+            <span class="quote-name">— Maforie Keller, Aspiring Nursing Student, Grand Bassa County</span>
+          </div>
+          <p>
+            Our vision is to see Maforie prepare her applications for nursing school and help organise our first health awareness group in Buchanan. She will study both modern healthcare practices and traditional Bassa wellness knowledge — preparing to show that culture and science are not enemies but partners.
+          </p>
+          <div class="story-cultural-tags">
+            <span class="cultural-tag">🌿 Bassa Healing Traditions</span>
+            <span class="cultural-tag">🏥 Healthcare Education</span>
+            <span class="cultural-tag">🧑‍🎓 Nursing Aspirations</span>
+            <span class="cultural-tag">👩 Women's Empowerment</span>
+            <span class="cultural-tag">🏘️ Grand Bassa County</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORY 4: JAMES -->
+      <div class="story-full-card fade-in" id="story-james">
+        <div class="story-full-header">
+          <div class="story-person-info">
+            <div class="story-avatar">J</div>
+            <div>
+              <h3 class="story-name">James Geeweh</h3>
+              <p class="story-origin">📍 Suakoko, Bong County · Kpelle Heritage · Age 20</p>
+            </div>
+          </div>
+          <span class="story-category-large">Innovation · STEMACH Engineering</span>
+        </div>
+        <div class="story-journey">
+          <div class="story-before">
+            <span class="journey-label">The Challenge</span>
+            <p class="journey-text">Rural village with no electricity or running water. School dropout at 13. Family
+              farming income barely sufficient. Bright, curious mind with no outlet. Technology felt like something that
+              belonged to another world — not to a village boy from Suakoko.</p>
+          </div>
+          <div class="story-arrow">→</div>
+          <div class="story-after">
+            <span class="journey-label">The Transformation We Envision</span>
+            <p class="journey-text">Stories like James's are why The Joshua Legacy Foundation exists. Through our STEMACH programme, we will help him design his village's first solar-powered water pump system. Our goal is to see him learn renewable energy concepts while applying Kpelle earth wisdom.</p>
+          </div>
+        </div>
+        <img src="https://i.ibb.co/ynD9fQVC/661d5e9fbbe6c44c4d4cb2d416503311.jpg"
+          alt="James — Young engineer transforming his community" class="story-main-img" />
+        <div class="story-full-body">
+          <h3>The Village Boy Who Will Bring Light to His People</h3>
+          <p>
+            James grew up in Suakoko, Bong County — a community of hard-working Kpelle farmers where children walked
+            miles to carry water and evenings fell into darkness without electricity. James had always been curious
+            about how things worked. He disassembled radios. He asked questions that made his teachers uncomfortable
+            because they didn't know the answers.
+          </p>
+          <p>
+            But without opportunity, curiosity dies quietly. By 13, James had left school to help his family farm. He
+            was brilliant — and completely invisible to the world.
+          </p>
+          <p>
+            Stories like James's are why The Joshua Legacy Foundation exists. Through our mobile STEMACH unit, we aim to visit communities like Suakoko. When facilitators demonstrate a small solar panel powering a light bulb, youth like James sit in the front row, ask every question, and refuse to leave when the session ends.
+          </p>
+          <div class="story-quote-block">
+            <p>"In my village, we say that the earth gives to those who listen to it. I want to listen to the sun — and I want the sun to give light back to my people. I want TJLF to teach me science, and the Kpelle will teach me to respect nature. Innovation is not Western. It is human. It is Liberian. It is mine."</p>
+            <span class="quote-name">— James Geeweh, Aspiring Engineer, Bong County</span>
+          </div>
+          <p>
+            Our vision is to mentor James on his first major project: designing a solar-powered water pump system to serve his village of 340 people. He represents the incredible untapped potential that TJLF's STEMACH framework is designed to unlock.
+          </p>
+          <div class="story-cultural-tags">
+            <span class="cultural-tag">☀️ Solar Engineering</span>
+            <span class="cultural-tag">🌿 Kpelle Earth Wisdom</span>
+            <span class="cultural-tag">🔬 STEMACH Innovation</span>
+            <span class="cultural-tag">⚡ Rural Electrification</span>
+            <span class="cultural-tag">🏘️ Bong County</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORY 5: JESSICA -->
+      <div class="story-full-card fade-in" id="story-jessica">
+        <div class="story-full-header">
+          <div class="story-person-info">
+            <div class="story-avatar">Je</div>
+            <div>
+              <h3 class="story-name">Jessica Freeman</h3>
+              <p class="story-origin">📍 Voinjama, Lofa County · Mandingo Heritage · Age 24</p>
+            </div>
+          </div>
+          <span class="story-category-large">Entrepreneurship · Cultural Economy</span>
+        </div>
+        <div class="story-journey">
+          <div class="story-before">
+            <span class="journey-label">The Challenge</span>
+            <p class="journey-text">Small market trader selling second-hand clothes in Voinjama with no formal business
+              training. Entrepreneurial dreams but no capital, no skills, no network. Traditional Mandingo textile arts
+              about to die in her family — no one learning from her grandmother.</p>
+          </div>
+          <div class="story-arrow">→</div>
+          <div class="story-after">
+            <span class="journey-label">The Transformation We Envision</span>
+            <p class="journey-text">Stories like Jessica's are why The Joshua Legacy Foundation exists. Through our vocational training and entrepreneurship programme, we will help her develop the foundation for "Lofa Threads" — a sustainable Mandingo textile business. Our goal is to support her in documenting her grandmother's weaving patterns.</p>
+          </div>
+        </div>
+        <div class="story-full-body">
+          <h3>Turning Mandingo Tradition into a Vision for Business</h3>
+          <p>
+            Jessica's grandmother had woven traditional Mandingo cloth for 60 years — intricate patterns telling stories
+            of Lofa County lineages, trade routes, and seasonal celebrations. But nobody young was learning. The
+            tradition was one generation away from extinction.
+          </p>
+          <p>
+            Jessica saw this. She also saw an opportunity. She just needed the skills and belief to pursue it.
+          </p>
+          <p>
+            Stories like Jessica's are why The Joshua Legacy Foundation exists. Through our vocational training and entrepreneurship programme in Voinjama, we aim to give Jessica both. She will learn business planning, product development, digital marketing, and financial management. Our Cultural Heritage component will show her that Mandingo textile art is not just beautiful, it is economically powerful.
+          </p>
+          <div class="story-quote-block">
+            <p>"My grandmother wove the history of our people into cloth. I want TJLF to teach me how to share that history with the world without selling our soul. I want to build 'Lofa Threads' to be a declaration that Mandingo art is world-class. Every young person needs to know that our heritage has real economic value."</p>
+            <span class="quote-name">— Jessica Freeman, Aspiring Entrepreneur, Voinjama, Lofa County</span>
+          </div>
+          <p>
+            Our vision is to see Jessica draft her business plan and convince her grandmother to spend three days a week teaching her the techniques. She is a shining example of how TJLF's framework can connect the wisdom of the past to the economic realities of the future.
+          </p>
+          <div class="story-cultural-tags">
+            <span class="cultural-tag">🪡 Mandingo Weaving</span>
+            <span class="cultural-tag">💼 Youth Entrepreneurship</span>
+            <span class="cultural-tag">🌍 Cultural Economy</span>
+            <span class="cultural-tag">👵 Intergenerational Transfer</span>
+            <span class="cultural-tag">🏘️ Lofa County</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE COMMON THREAD -->
+      <div class="common-thread fade-in" id="common-thread">
+        <h2>The Common Thread in Every Story</h2>
+        <p>Different tribes, different counties, different struggles — but every transformation shares the same
+          essential ingredients. This is our model. This is why it works.</p>
+        <div class="thread-items">
+          <div class="thread-item">
+            <span class="ti-icon">🌍</span>
+            <h4>Cultural Identity</h4>
+            <p>Reconnecting youth to tribe, language, and heritage as the foundation of self-worth</p>
+          </div>
+          <div class="thread-item">
+            <span class="ti-icon">💡</span>
+            <h4>STEMACH Education</h4>
+            <p>World-class skills built on cultural wisdom — innovation rooted in Liberian soil</p>
+          </div>
+          <div class="thread-item">
+            <span class="ti-icon">🙏</span>
+            <h4>Spiritual Purpose</h4>
+            <p>A moral compass and sense of divine calling that sustains through every challenge</p>
+          </div>
+          <div class="thread-item">
+            <span class="ti-icon">👥</span>
+            <h4>Community</h4>
+            <p>Belonging — being known, named, valued, and supported by a caring community</p>
+          </div>
+          <div class="thread-item">
+            <span class="ti-icon">🚀</span>
+            <h4>Pathways Forward</h4>
+            <p>Concrete opportunities: education, employment, entrepreneurship, and leadership roles</p>
+          </div>
+          <div class="thread-item">
+            <span class="ti-icon">🔄</span>
+            <h4>Pay It Forward</h4>
+            <p>Every person transformed becomes a transformer — the ripple effect of restored lives</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="stories-cta">
+    <div class="container" style="text-align:center;">
+      <span class="section-label" style="color:var(--gold-light); justify-content:center;">Be Part of the Next
+        Story</span>
+      <h2 class="section-title light" style="font-size:2.5rem;">The Next Kadiatu, Sengbe or James<br>Is Waiting for
+        Opportunity</h2>
+      <p class="section-desc light" style="margin:1rem auto 2.5rem;">Every transformation story began with someone who
+        believed enough to give a young Liberian a chance. Will you be that person for the next generation?</p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="support.html" class="btn btn-gold" id="stories-cta-donate">Fund a Story Like This →</a>
+        <a href="get-involved.html" class="btn btn-secondary" id="stories-cta-volunteer">Volunteer Your Skills</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER --> <!-- ============================================================
+       FOOTER
+  ============================================================ --> <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Joshua Legacy Foundation</h4>
+          <p class="tagline">"Crafting Leaders. Celebrating Culture. Creating Transformation."</p>
+          <p>
+            Born from Liberian soil, raised by African wisdom, driven by the belief that every young Liberian carries
+            the destiny of a nation inside them. We are not just building leaders &mdash; we are rebuilding Liberia.
+          </p>
+          <div class="social-links">
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Twitter/X">&#120143;</a>
+            <a href="#" title="Instagram">&#128247;</a>
+            <a href="#" title="YouTube">&#9654;</a>
+            <a href="#" title="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="corporate-profile.html">Corporate Profile</a></li>
+            <li><a href="identity-project.html">Identity Project</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="culture.html">Our Culture</a></li>
+            <li><a href="stories.html">Stories</a></li>
+            <li><a href="impact.html">Impact</a></li>
+            <li><a href="goals.html">Goals</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Get Involved</h5>
+          <ul>
+            <li><a href="support.html">Donate Now</a></li>
+            <li><a href="get-involved.html">Volunteer</a></li>
+            <li><a href="about.html#partners">Partner With Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="addition.html">Program Overview</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact Info</h5>
+          <div class="footer-contact-info">
+            <p><strong>Location:</strong> Monrovia, Liberia</p>
+            <p><strong>Phone:</strong> +231 772 257 667</p>
+            <p><strong>Email:</strong> info@joshualegacyfoundation.org</p>
+            <p><strong>Point of Contact:</strong> Mr. John Magero</p>
+            <p>Serving all 15 counties of Liberia &amp; the Mano River Union</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="footerYear"></span> Joshua Legacy Foundation &middot; Monrovia, Liberia &middot; All Rights
+        Reserved &middot; <em>Rooted in Culture. Rising in Excellence.</em> &#127473;&#127479; &middot; Powered by
+        Tolbert Innovation Hub</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

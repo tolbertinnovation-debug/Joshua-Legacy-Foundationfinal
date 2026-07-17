@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategic Goals & Mandate - Joshua Legacy Foundation</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .goals-hero {
+      background: linear-gradient(rgba(0, 40, 85, 0.85), rgba(0, 40, 85, 0.85)), url('https://i.ibb.co/svyTxdRd/IMG-20260412-WA0057.jpg') center/cover;
+      padding: 120px 0 80px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .mandate-section {
+      background: var(--bg-light);
+      padding: 80px 0;
+    }
+
+    .mandate-card {
+      background: #fff;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+      border-top: 5px solid var(--red);
+      max-width: 900px;
+      margin: -100px auto 0;
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 60px 0;
+    }
+
+    .pillar-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      border-bottom: 4px solid var(--blue);
+      transition: transform 0.3s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .pillar-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .roadmap {
+      position: relative;
+      padding: 60px 0;
+    }
+
+    .roadmap::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .roadmap-item {
+      width: 50%;
+      padding: 30px;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .roadmap-item:nth-child(odd) {
+      text-align: right;
+      padding-right: 60px;
+    }
+
+    .roadmap-item:nth-child(even) {
+      margin-left: 50%;
+      text-align: left;
+      padding-left: 60px;
+    }
+
+    .roadmap-dot {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: var(--red);
+      border: 4px solid #fff;
+      border-radius: 50%;
+      top: 40px;
+    }
+
+    .roadmap-item:nth-child(odd) .roadmap-dot {
+      right: -12px;
+    }
+
+    .roadmap-item:nth-child(even) .roadmap-dot {
+      left: -12px;
+    }
+
+    .roadmap-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-banner {
+      background: var(--blue);
+      color: #fff;
+      padding: 60px 0;
+      margin: 40px 0;
+      text-align: center;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .stat-item h3 {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .roadmap::before {
+        left: 20px;
+      }
+
+      .roadmap-item {
+        width: 100%;
+        text-align: left !important;
+        padding-left: 60px !important;
+        margin-left: 0 !important;
+      }
+
+      .roadmap-dot {
+        left: 10px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="logo">
+        <h1>Joshua Legacy Foundation</h1>
+        <span class="logo-tagline">&#127473;&#127479; Rooted in Culture &middot; Rising in Excellence</span>
+      </div>
+      <ul class="nav-quick">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="corporate-profile.html">Corporate Profile</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="identity-project.html">Identity Project</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="impact.html">Impact</a></li>
+      </ul>
+      <div class="navbar-right">
+        <a href="support.html" class="navbar-donate">&#128157; Donate Now</a>
+        <button class="menu-toggle" id="menuToggleBtn" aria-label="Open navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+  <nav class="nav-drawer" id="navDrawer">
+    <div class="drawer-header">
+      <div class="drawer-logo">Joshua Legacy Foundation</div>
+      <button class="drawer-close" id="drawerCloseBtn">✕</button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="index.html">&#127968; &nbsp;Home</a></li>
+      <li><a href="about.html">&#128101; &nbsp;About Us</a></li>
+      <li><a href="corporate-profile.html">&#128188; &nbsp;Corporate Profile</a></li>
+      <li><a href="identity-project.html">&#127753; &nbsp;Identity Project</a></li>
+      <li><a href="programs.html">&#127891; &nbsp;Programs</a></li>
+      <li><a href="culture.html">&#127757; &nbsp;Our Culture</a></li>
+      <li><a href="stories.html">&#128214; &nbsp;Stories</a></li>
+      <li><a href="impact.html">&#128202; &nbsp;Impact</a></li>
+      <li><a href="goals.html" class="active">&#127919; &nbsp;Our Goals</a></li>
+      <li><a href="support.html">&#128153; &nbsp;Support Us</a></li>
+      <li><a href="contact.html">&#128236; &nbsp;Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="goals-hero">
+    <div class="container">
+      <h1>Strategic Mandate & Goals</h1>
+      <p>“Writing the Vision. Making it Plain. Building the Future.”</p>
+    </div>
+  </section>
+
+  <!-- MANDATE CARD -->
+  <section class="mandate-section">
+    <div class="container">
+      <div class="mandate-card">
+        <span class="section-label">Our Divine Mandate</span>
+        <h2>Guided by Purpose, Driven by Results</h2>
+        <p>The Joshua Legacy Foundation was created for these specific purposes. We are guided by a divine vision to
+          raise an
+          unmatched, spirit-filled leadership generation that will inherit and lead Liberia into its promised status.
+          Our goals are the strategic design of this spiritual mandate.</p>
+        <div class="scripture-quote" style="margin-top: 30px; font-style: italic; color: var(--blue);">
+          "Write the Vision and make it plain on tablets, that he may run who reads it." — Habakkuk 2:2
+        </div>
+      </div>
+
+      <!-- PILLARS -->
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <span class="pillar-icon">🏛️</span>
+          <h3>Institutional Excellence</h3>
+          <p>Established to serve as a premier center for research, advocacy, and specialty education that will set
+            the national standard for youth development.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-icon">🌍</span>
+          <h3>Cultural Restoration</h3>
+          <p>Envisioned to reclaim Liberia's lost identity through the STEMACH framework, ensuring every young leader is
+            rooted in
+            their heritage and history.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-icon">📈</span>
+          <h3>Sustainable Impact</h3>
+          <p>Transitioning from dependency to self-sufficiency through social enterprises, agricultural production, and
+            strategic global partnerships.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="project-section">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: 60px;">The 2035 Vision Roadmap</h2>
+
+      <div class="roadmap">
+        <!-- Item 1 -->
+        <div class="roadmap-item">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-content">
+            <h4 style="color: var(--red);">2024-2025: Expansion Phase</h4>
+            <p><strong>Goal:</strong> Establish active programs in all 15 counties of Liberia.</p>
+            <ul style="list-style: none; padding: 0; margin-top: 10px; font-size: 0.9rem;">
+              <li>✓ Open 5 new specialty learning centers</li>
+              <li>✓ Train 500+ community facilitators</li>
+              <li>✓ Secure $2M annual operating budget</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="roadmap-item">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-content">
+            <h4 style="color: var(--blue);">2025-2028: Infrastructure Phase</h4>
+            <p><strong>Goal:</strong> Build the flagship STEMACH Academy & Cultural Resort.</p>
+            <ul style="list-style: none; padding: 0; margin-top: 10px; font-size: 0.9rem;">
+              <li>✓ Construct the $60M Cultural Community Resort</li>
+              <li>✓ Launch the Higher Education Pipeline for 500+ students</li>
+              <li>✓ Establish the Liberia Living History Museum</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="roadmap-item">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-content">
+            <h4 style="color: var(--gold);">2028-2035: Transformation Phase</h4>
+            <p><strong>Goal:</strong> National and Regional Leadership Restoration.</p>
+            <ul style="list-style: none; padding: 0; margin-top: 10px; font-size: 0.9rem;">
+              <li>✓ Integrate STEMACH into the national curriculum</li>
+              <li>✓ Achieve 70% financial self-sustainability via social enterprises</li>
+              <li>✓ Expand model to Sierra Leone and Guinea (MRU region)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stat-banner">
+    <div class="container">
+      <div class="stat-grid">
+        <div class="stat-item">
+          <h3>100,000</h3>
+          <p>Youth Reached by 2035</p>
+        </div>
+        <div class="stat-item">
+          <h3>1,000+</h3>
+          <p>National Leaders Trained</p>
+        </div>
+        <div class="stat-item">
+          <h3>15</h3>
+          <p>Counties Fully Transformed</p>
+        </div>
+        <div class="stat-item">
+          <h3>70%</h3>
+          <p>Self-Sustainability</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENT -->
+  <section class="achievement-section" style="padding: 80px 0;">
+    <div class="container">
+      <div class="section-content" style="max-width: 800px; margin: 0 auto; text-align: center;">
+        <h2>How We Measure Success</h2>
+        <p>We believe in radical transparency and institutional accountability. Every goal is tracked against the Joshua
+          Legacy Mandate, ensuring we remain true to the vision given to our Founder.</p>
+
+        <div class="grid-list" style="margin-top: 40px; text-align: left;">
+          <div class="grid-item"><strong>Mindset Shift:</strong> Measuring the transition from listlessness to
+            purpose-driven leadership in our students.</div>
+          <div class="grid-item"><strong>Cultural Fluency:</strong> Assessing the depth of historical and ancestral
+            knowledge acquired by the youth.</div>
+          <div class="grid-item"><strong>Economic Contribution:</strong> Tracking the productivity and entrepreneurial
+            success of TJLF graduates.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="support-cta" style="background: var(--red); color: #fff; padding: 80px 0; text-align: center;">
+    <div class="container">
+      <h2>Be Part of the $650M Legacy Project</h2>
+      <p>Our goals are ambitious because Liberia's future demands nothing less. Partner with us today.</p>
+      <div style="margin-top: 30px;">
+        <a href="identity-project.html" class="btn" style="background: #fff; color: var(--red);">View Identity
+          Project</a>
+        <a href="support.html" class="btn" style="background: var(--gold); color: #fff; margin-left: 15px;">Invest
+          Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Joshua Legacy Foundation</h4>
+          <p class="tagline">"Crafting Leaders. Celebrating Culture. Creating transformation."</p>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="corporate-profile.html">Corporate Profile</a></li>
+            <li><a href="identity-project.html">Identity Project</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="goals.html">Our Goals</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear"></span> Joshua Legacy Foundation &middot; All Rights Reserved &middot; Powered
+          by Tolbert Innovation Hub</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>

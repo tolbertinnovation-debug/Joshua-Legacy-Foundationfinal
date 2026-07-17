@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joshua Legacy Foundation - Raising Leaders Rooted in Culture</title>
+  <meta name="description"
+    content="The Joshua Legacy Foundation empowers at-risk Liberian youth through culturally-rooted education, leadership development, and heritage pride. Raising a generation shaped by tradition, driven by innovation.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <!-- Logo -->
+      <div class="logo">
+        <h1>Joshua Legacy Foundation</h1>
+        <span class="logo-tagline">🇱🇷 Rooted in Culture, Rising in Excellence</span>
+      </div>
+
+      <!-- Desktop centre quick-links -->
+      <ul class="nav-quick" id="navQuick">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="corporate-profile.html">Corporate Profile</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="identity-project.html">Identity Project</a></li>
+        <li><a href="impact.html">Impact</a></li>
+      </ul>
+
+      <!-- Right: donate pill + hamburger -->
+      <div class="navbar-right">
+        <a href="support.html" class="navbar-donate" id="nav-donate-btn">💝 Donate Now</a>
+        <button class="menu-toggle" id="menuToggleBtn" aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="navDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Backdrop -->
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+  <!-- Full right-side drawer -->
+  <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation drawer">
+    <!-- Kente stripe rendered via ::before -->
+    <div class="drawer-header">
+      <div class="drawer-logo">
+        Joshua Legacy Foundation
+        <span>🇱🇷 Rooted in Culture, Rising in Excellence</span>
+      </div>
+      <button class="drawer-close" id="drawerCloseBtn" aria-label="Close navigation">✕</button>
+    </div>
+
+    <ul class="drawer-nav" id="drawerNav">
+      <li><a href="index.html" class="active">🏠 &nbsp;Home</a></li>
+      <li><a href="about.html">👥 &nbsp;About Us</a></li>
+      <li><a href="corporate-profile.html">&#128188; &nbsp;Corporate Profile</a></li>
+      <li><a href="programs.html">🎓 &nbsp;Programs</a></li>
+      <li><a href="culture.html">🌍 &nbsp;Our Culture</a></li>
+      <li><a href="stories.html">&#128214; &nbsp;Stories</a></li>
+      <li><a href="identity-project.html">&#127753; &nbsp;Identity Project</a></li>
+      <li><a href="impact.html">&#128202; &nbsp;Impact</a></li>
+      <li><a href="goals.html">&#127919; &nbsp;Our Goals</a></li>
+      <li><a href="support.html">💙 &nbsp;Support Us</a></li>
+      <li><a href="get-involved.html">✊ &nbsp;Get Involved</a></li>
+      <li><a href="contact.html">📬 &nbsp;Contact</a></li>
+      <li><a href="addition.html">&#128221; &nbsp;Program Overview</a></li>
+      <li class="drawer-donate"><a href="support.html" id="nav-donate-drawer">💝 Donate Now</a></li>
+    </ul>
+
+    <div class="drawer-footer">
+      <p><strong>📍 Location:</strong> Monrovia, Liberia | All 15 Counties</p>
+        <p><strong>📧 Email:</strong> info@joshualegacyfoundation.org</p>
+        <p><strong>📞 Phone:</strong> +231 772 257 667</p>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="home" class="hero">
+    <div class="hero-kente"></div>
+    <div class="container">
+      <div class="hero-content">
+
+        <em class="hero-proverb">"If you want to go fast, go alone. If you want to go far, go together." — Liberian
+          Proverb</em>
+        <h1>
+          Cultivating the Next Generation of<br>
+          <span class="accent">Positive Change Makers</span>
+        </h1>
+        <p class="hero-subtitle">
+          Grounded in culture, heritage, and ancestral wisdom, we empower youths through education, faith, and leadership development to transform Liberia into a wholesome functioning society.
+        </p>
+        <div class="hero-buttons">
+          <a href="programs.html" class="btn btn-primary" id="hero-programs-btn">Explore Our Programs</a>
+          <a href="support.html" class="btn btn-secondary" id="hero-support-btn">Support the Movement</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="num">1,000,000+</span>
+            <span class="label">Youth Targeted</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num">15</span>
+            <span class="label">Counties Mandated</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num">500+</span>
+            <span class="label">Life-Skills Topics</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num">2020</span>
+            <span class="label">Est. Monrovia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WELCOME STRIP - LIBERIAN PRIDE DECLARATION
+  ============================================================ -->
+  <div class="welcome-strip">
+    <div class="container">
+      <p>We are <span>Kpelle, Bassa, Gio, Kru, Mandingo, Grebo, Vai, Lorma</span>. We are Liberia and we are rising to "Higher Heights".
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       WHO WE ARE - INTRO SECTION
+  ============================================================ -->
+  <section class="intro-section" id="about">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-image-wrap">
+          <div class="intro-frame"></div>
+          <img src="https://i.ibb.co/svyTxdRd/IMG-20260412-WA0057.jpg" alt="IMG 20260412 WA0057"
+            style="border-radius:20px;" />
+          <div class="intro-image-badge">
+            <span class="big-num">2020</span>
+            <span class="small-txt">Year of Incorporation</span>
+          </div>
+        </div>
+        <div class="intro-content">
+          <span class="section-label">Who We Are</span>
+          <h2 class="section-title">Born from Liberian Soil,<br>Built for Liberian Youth</h2>
+          <p>
+            The Joshua Legacy Foundation (TJLF) was created out of a divine mandate to transform the lives of Liberia's
+            most vulnerable youth by reconnecting them to the cultural pride, ancestral wisdom, and innovative spirit
+            that defines our people.
+          </p>
+          <p>
+            Incorporated in Liberia in 2020, the foundation was established to serve at-risk, orphaned, underprivileged,
+            and vulnerable children across all 15 counties through a strategic design that weaves together modern education
+            with the rich traditions of our tribal heritage.
+          </p>
+          <p>
+            We are not just an NGO. We are a movement rooted in Liberian soil, fuelled by African pride, and driven by
+            a vision of a nation led by its own empowered sons and daughters.
+          </p>
+          <div class="intro-values">
+            <div class="intro-value">
+              <div class="icon">👑</div>
+              <div>
+                <h4>Youth Power</h4>
+                <p>Every young Liberian is a "Precious Gem" and future leader, not just a statistic</p>
+              </div>
+            </div>
+            <div class="intro-value">
+              <div class="icon">🌍</div>
+              <div>
+                <h4>Cultural Rootedness</h4>
+                <p>Pride in Liberian heritage as the foundation of leadership and Self-reliance</p>
+              </div>
+            </div>
+            <div class="intro-value">
+              <div class="icon">🤝</div>
+              <div>
+                <h4>Community First</h4>
+                <p>Village wisdom: decisions made for the common good towards building a wholesome functioning community where all community dwellers are totally involved</p>
+              </div>
+            </div>
+            <div class="intro-value">
+              <div class="icon">✝️</div>
+              <div>
+                <h4>Biblical Grounding</h4>
+                <p>In July 2018, God gave the Founder Winston A. Tolbert a divine vision and revelation for the development of an unmatched, spirit-filled leadership generation</p>
+              </div>
+            </div>
+          </div>
+          <a href="about.html" class="btn btn-outline-blue mt-4" id="intro-about-btn">Our Full Story →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CULTURAL IDENTITY SECTION
+  ============================================================ -->
+  <section class="culture-section" id="culture">
+    <div class="container">
+      <div class="culture-grid">
+        <div class="culture-text">
+          <span class="section-label">Our Culture, Our Identity</span>
+          <h2 class="section-title light">Liberia's Tribes Are Our<br>Greatest Strength</h2>
+          <div class="culture-proverb">
+            <p>"When the music changes, so does the dance, but the drum never forgets its roots."</p>
+            <span>Kpelle Ancestral Wisdom</span>
+          </div>
+          <p>
+            From the Kpelle forests of Bong County to the Kru coastlines of Grand Kru, from the Mandingo trade routes of
+            Lofa to the Bassa heartland of Rivercess, Liberia is a tapestry of 16 remarkable peoples, each carrying
+            irreplaceable knowledge, art, and wisdom.
+          </p>
+          <p>
+            At TJLF, cultural identity is not a footnote. It is <strong style="color:var(--gold-light);">the
+              foundation</strong>. We believe a young person who knows who they are cannot be told they are nothing.
+          </p>
+          <div class="tribes-list">
+            <span class="tribe-tag">Kpelle</span>
+            <span class="tribe-tag">Bassa</span>
+            <span class="tribe-tag">Gio/Dan</span>
+            <span class="tribe-tag">Kru</span>
+            <span class="tribe-tag">Mandingo</span>
+            <span class="tribe-tag">Grebo</span>
+            <span class="tribe-tag">Vai</span>
+            <span class="tribe-tag">Lorma</span>
+            <span class="tribe-tag">Mano</span>
+            <span class="tribe-tag">Krahn</span>
+            <span class="tribe-tag">Gola</span>
+            <span class="tribe-tag">Belle</span>
+          </div>
+          <a href="culture.html" class="btn btn-gold mt-4" id="culture-learn-btn">Explore Our Culture →</a>
+        </div>
+        <div class="culture-cards">
+          <div class="culture-card fade-in">
+            <span class="cc-icon">🥁</span>
+            <h4>Traditional Music and Dance</h4>
+            <p>From the talking drums of the Kpelle to the Sande Society dances of the Vai, our mandate is to ensure youth learn Liberia's
+              living rhythms.</p>
+          </div>
+          <div class="culture-card fade-in">
+            <span class="cc-icon">🏛️</span>
+            <h4>Respect for Elders</h4>
+            <p>"Zo" refers to the elder who holds wisdom. We teach our youth that elders are living libraries, not burdens.</p>
+          </div>
+          <div class="culture-card fade-in">
+            <span class="cc-icon">🪡</span>
+            <h4>Traditional Crafts and Weaving</h4>
+            <p>Gola woven textiles, Bassa pottery, Mandingo leatherwork: arts that carry identity and economic power.
+            </p>
+          </div>
+          <div class="culture-card fade-in">
+            <span class="cc-icon">📖</span>
+            <h4>Oral Storytelling (Kɔmɔ)</h4>
+            <p>Every Liberian tribe has a storytelling tradition. We preserve and teach these narratives as living
+              curriculum.</p>
+          </div>
+          <div class="culture-card fade-in">
+            <span class="cc-icon">🌿</span>
+            <h4>Sacred Societies and Rites</h4>
+            <p>Poro and Sande societies shape character. We honour these traditions as foundations of community
+              leadership.</p>
+          </div>
+          <div class="culture-card fade-in">
+            <span class="cc-icon">🌾</span>
+            <h4>Communal Farming and Ubuntu</h4>
+            <p>The spirit of "we before me": collective farming, shared harvests, community resilience. The root of unity and a wholesome functioning community.</p>
+          </div>
+        </div>
+        <div class="culture-card fade-in">
+          <img src="https://i.ibb.co/nTtD4tj/Exu.jpg" alt="Exu" border="0" class="culture-img" />
+          <h4>Exu: Symbolic Guardian</h4>
+          <p>Embracing the spirit of communication and crossroads, Exu represents the dynamic energy that connects
+            tradition with future.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STEMACH PROGRAMS SECTION
+  ============================================================ -->
+  <section class="programs-section" id="programs">
+    <div class="container">
+      <div class="programs-header">
+        <span class="section-label light">Our STEMACH Approach</span>
+        <h2 class="section-title light">Where Ancient Wisdom Meets<br>Modern Innovation</h2>
+        <p class="section-desc light">
+          STEMACH (Science, Technology, Engineering, Mathematics, Arts, Culture and Heritage) is our revolutionary
+          educational framework. It prepares youth not only for careers but to become proud, purpose-driven
+          Leaders.
+        </p>
+      </div>
+      <div class="programs-grid">
+        <div class="program-card fade-in">
+          <div class="program-icon">🔬</div>
+          <h3>Science and Technology</h3>
+          <p>Hands-on STEM education solving real Liberian community challenges: clean water, solar energy,
+            agriculture, and health innovation.</p>
+          <span class="program-tag">STEMACH Core</span>
+        </div>
+        <div class="program-card fade-in">
+          <div class="program-icon">🏗️</div>
+          <h3>Engineering and Innovation</h3>
+          <p>From designing bridges to building solar systems: Liberian youth solving African problems with African
+            ingenuity.</p>
+          <span class="program-tag">STEMACH Core</span>
+        </div>
+        <div class="program-card fade-in">
+          <div class="program-icon">🎨</div>
+          <h3>Arts and African Heritage</h3>
+          <p>Music, visual arts, drama, and cultural performance rooted in Liberian tribal traditions, celebrating who
+            we are.</p>
+          <span class="program-tag">Culture and Identity</span>
+        </div>
+        <div class="program-card fade-in">
+          <div class="program-icon">👑</div>
+          <h3>Leadership Development</h3>
+          <p>Grooming the next generation of Liberian chiefs, entrepreneurs, legislators, and community servants:
+            leaders with integrity.</p>
+          <span class="program-tag">Leadership and Nation-Building</span>
+        </div>
+        <div class="program-card fade-in">
+          <div class="program-icon">💪</div>
+          <h3>Life Skills and Entrepreneurship</h3>
+          <p>Over 500 practical life skills, from financial literacy to conflict resolution, grounded in Liberian
+            values of hard work and community.</p>
+          <span class="program-tag">Empowerment and Economic</span>
+        </div>
+        <div class="program-card fade-in">
+          <div class="program-icon">🙏</div>
+          <h3>Spiritual and Moral Foundation</h3>
+          <p>Faith, purpose, and character formation: giving young Liberians the moral compass to lead with justice and
+            compassion.</p>
+          <span class="program-tag">Spiritual and Character</span>
+        </div>
+        <div class="program-card fade-in">
+          <div class="program-icon">🏥</div>
+          <h3>Healthcare and Community Wellness</h3>
+          <p>Preventive healthcare education, nutrition awareness, and mental health support: because a healthy nation
+            starts with healthy youth.</p>
+          <span class="program-tag">Health and Wellness</span>
+        </div>
+        <div class="program-card fade-in">
+          <div class="program-icon">🌍</div>
+          <h3>Cultural Heritage and Tourism</h3>
+          <p>Preserving Liberian oral traditions, tribal rites, languages, and ceremonies: turning culture into
+            economic opportunity and national pride.</p>
+          <span class="program-tag">Culture and Heritage</span>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:3rem;">
+        <a href="programs.html" class="btn btn-primary" id="programs-all-btn">View All Programs →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       IMPACT STATS SECTION
+  ============================================================ -->
+  <section class="impact-strip" id="impact">
+    <div class="container">
+      <div class="impact-strip-header text-center">
+        <span class="section-label" style="color:var(--gold-light); justify-content:center;">Our Vision for
+          Impact</span>
+        <h2 class="section-title light" style="font-size:2.5rem;">The Transformation We Are Creating</h2>
+        <p class="section-desc light" style="margin: 0 auto 1rem;">Every target represents our commitment to
+          transforming lives, restoring communities, and renewing our nation.</p>
+      </div>
+      <div class="impact-stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="stat-block fade-in">
+          <span class="stat-num">200+</span>
+          <span class="stat-label">Youths to be Reached</span>
+        </div>
+        <div class="stat-block fade-in">
+          <span class="stat-num">15</span>
+          <span class="stat-label">Counties to be Served in 3 Years</span>
+        </div>
+        <div class="stat-block fade-in">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Life-Skills Topics to Cover</span>
+        </div>
+        <div class="stat-block fade-in">
+          <span class="stat-num">16</span>
+          <span class="stat-label">Tribal Communities to Honor</span>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:3rem;">
+        <a href="impact.html" class="btn btn-gold" id="impact-explore-btn">Explore Our Impact →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TRANSFORMATION STORIES SECTION
+  ============================================================ -->
+  <section class="stories-section" id="stories">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:0;">
+        <span class="section-label">Voices of Transformation</span>
+        <h2 class="section-title">From Struggle to Leadership:<br>These Are Our Stories</h2>
+        <p class="section-desc">
+          These young Liberians are not statistics. They are daughters and sons of this soil, rising from hardship to
+          become the leaders their communities need. Their stories are Liberia's story.
+        </p>
+      </div>
+      <div class="stories-grid">
+        <article class="story-card fade-in">
+          <div class="story-img-wrap">
+            <img class="story-img" src="https://i.ibb.co/Z6MfLqFt/d40f7d3c9eec73224b870ab2e3247b04.jpg"
+              alt="Kadiatu: From street to scholar, Monrovia" />
+            <span class="story-category-badge">Leadership</span>
+          </div>
+          <div class="story-body">
+            <h3>Kadiatu: From the Streets of Monrovia to Scholar</h3>
+            <p>
+              At 9, Kadiatu lost both parents and lived on the streets of Sinkor. Stories like hers are why The Joshua Legacy Foundation exists. Through our STEMACH programme, we will provide her education, cultural grounding, and belief in herself. Our goal is to see her mentor other girls in her community.
+            </p>
+            <a href="stories.html" class="story-link" id="story-amara-link">Read Kadiatu's Story →</a>
+          </div>
+        </article>
+        <article class="story-card fade-in">
+          <div class="story-img-wrap">
+            <img class="story-img" src="https://i.ibb.co/SDT1cs0Y/Uagadou-aes.jpg"
+              alt="Sengbe: Reclaiming cultural heritage" />
+            <span class="story-category-badge">Culture</span>
+          </div>
+          <div class="story-body">
+            <h3>Sengbe: Reclaiming the Heritage He Almost Lost</h3>
+            <p>
+              Sengbe grew up ashamed of his Kpelle roots. Stories like his are why The Joshua Legacy Foundation exists. Through our Arts and Heritage programme, we will reconnect him to his identity. Our vision is to see him lead youth cultural groups across Bong County, teaching tribal music and oral history.
+            </p>
+            <a href="stories.html" class="story-link" id="story-sengbe-link">Read Sengbe's Story →</a>
+          </div>
+        </article>
+        <article class="story-card fade-in">
+          <div class="story-img-wrap">
+            <img class="story-img" src="https://i.ibb.co/ynD9fQVC/661d5e9fbbe6c44c4d4cb2d416503311.jpg"
+              alt="James: Young engineer transforming his community" />
+            <span class="story-category-badge">Innovation</span>
+          </div>
+          <div class="story-body">
+            <h3>James: A Village Boy Who Will Build a Solar Water System</h3>
+            <p>
+              James came from a rural village in Bong County with no electricity. Stories like his are why The Joshua Legacy Foundation exists. Through our STEMACH programme, we will unlock his engineering genius. Our goal is to see him build his village's first solar water pump.
+            </p>
+            <a href="stories.html" class="story-link" id="story-james-link">Read James's Story →</a>
+          </div>
+        </article>
+      </div>
+      <div style="text-align:center; margin-top:3rem;">
+        <a href="stories.html" class="btn btn-primary" id="stories-all-btn">View All Stories →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WISDOM FROM OUR ANCESTORS - PROVERBS SECTION
+  ============================================================ -->
+  <section class="wisdom-section" id="wisdom">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Wisdom from Our Ancestors</span>
+        <h2 class="section-title">The Proverbs That Guide Us</h2>
+        <p class="section-desc">
+          In Liberia, our elders say: <em>"A child who is not embraced by the village will burn it down to feel its
+            warmth."</em> We choose embrace. We choose wisdom. We choose community.
+        </p>
+      </div>
+      <div class="proverbs-grid">
+        <div class="proverb-card fade-in">
+          <p class="proverb-text">"It takes a village to raise a child, and a raised child to rebuild the village."</p>
+          <span class="proverb-source">Liberian Pan African Proverb</span>
+        </div>
+        <div class="proverb-card fade-in">
+          <p class="proverb-text">"The axe forgets, but the tree remembers. A generation that forgets its roots will cut
+            itself down."</p>
+          <span class="proverb-source">Kpelle Wisdom, Bong County</span>
+        </div>
+        <div class="proverb-card fade-in">
+          <p class="proverb-text">"Knowledge is like a garden: if it is not cultivated, it cannot be harvested."</p>
+          <span class="proverb-source">Guinean Liberian Proverb</span>
+        </div>
+        <div class="proverb-card fade-in">
+          <p class="proverb-text">"The young bird does not crow at dawn, but it learns from those who do, so that one
+            day its voice will shape the morning."</p>
+          <span class="proverb-source">Bassa Elders, Rivercess County</span>
+        </div>
+        <div class="proverb-card fade-in">
+          <p class="proverb-text">"Rain does not fall on one roof alone. What God provides, the community shares."</p>
+          <span class="proverb-source">Kru Proverb, Grand Kru County</span>
+        </div>
+        <div class="proverb-card fade-in">
+          <p class="proverb-text">"Do not look where you fell, but where you slipped, then take better steps forward."
+          </p>
+          <span class="proverb-source">Mandingo Wisdom, Lofa County</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS SECTION
+  ============================================================ -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label" style="color:var(--gold-light); justify-content:center;">Voices of Impact</span>
+        <h2 class="section-title light">What Our Community Says</h2>
+        <p class="section-desc light">From the youth we serve to the elders who champion us, these are the voices of
+          transformation.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"TJLF gave me back my identity. I knew I was Kpelle, but I didn't know what that
+            meant. Now I carry my culture with pride, and I teach others to do the same. This foundation doesn't just
+            educate: it restores souls."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div>
+              <span class="author-name">Amara Johnson</span>
+              <span class="author-role">Youth Leader and STEMACH Graduate, Monrovia</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"I was on the wrong path: anger, streets, no hope. The Foundation's spiritual
+            programme reached me when nothing else could. Now I study theology and I mentor youth. My story is proof
+            that no Liberian child is beyond redemption."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">D</div>
+            <div>
+              <span class="author-name">Daniel Williams</span>
+              <span class="author-role">Spiritual Mentor and Youth Advocate, Nimba County</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"Before TJLF came to our community, our youth had no direction. Today I see young
+            leaders rising: entrepreneurs, educators, healers. The Foundation has done what government programs could
+            not: it gave our children back their dignity."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">C</div>
+            <div>
+              <span class="author-name">Chief Joseph Kamara</span>
+              <span class="author-role">Community Elder and TJLF Advocate, Lofa County</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"Teaching in the STEMACH programme transformed my life as much as my students'.
+            Watching at-risk youth discover that their culture is their power, that their African identity is their
+            greatest asset, is the most beautiful thing I have ever witnessed."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">M</div>
+            <div>
+              <span class="author-name">Mary Doe</span>
+              <span class="author-role">Educator and STEMACH Instructor, Margibi County</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"My daughter was working as a domestic servant at age 12. TJLF enrolled her,
+            educated her, and believed in her when even I had given up. She is now in nursing school. This foundation
+            does not just transform individuals: it transforms bloodlines."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">G</div>
+            <div>
+              <span class="author-name">Grace Kollie</span>
+              <span class="author-role">Mother and Community Supporter, Grand Bassa County</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"TJLF's model is world-class, combining 21st-century skill-building with deep
+            cultural pride. This is exactly what Africa needs: institutions that believe our heritage is not a
+            limitation but our greatest competitive advantage."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div>
+              <span class="author-name">Dr. Samuel Chenekan</span>
+              <span class="author-role">Director for Human Rights and Child Advocacy, TJLF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LEADERSHIP TEAM
+  ============================================================ -->
+  <section class="team-section" id="leadership">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">The People Behind the Vision</span>
+        <h2 class="section-title">Leadership Rooted in Service</h2>
+        <p class="section-desc">Our team is drawn from across Liberia and the diaspora, seasoned leaders who chose to
+          use their expertise to serve the next generation.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card fade-in">
+          <div class="team-photo-wrap">
+            <img src="https://i.ibb.co/tpHY02Y5/Picture1.png" alt="Winston A. Tolbert, Founder and Executive Director"
+              width="280" height="220" />
+          </div>
+          <div class="team-kente"></div>
+          <div class="team-info">
+            <h3>Winston A. Tolbert</h3>
+            <p class="team-role">Founder and Executive Director</p>
+            <p class="team-bio">Born in Yehn Town, Todee District. 30+ years in financial leadership. Driven by a divine
+              calling to craft a spirit-filled generation for Liberia.</p>
+            <div class="team-expertise">
+              <span class="expertise-tag">Finance</span>
+              <span class="expertise-tag">Leadership</span>
+              <span class="expertise-tag">Vision</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card fade-in">
+          <div class="team-photo-wrap">
+            <img src="https://i.ibb.co/zVPsmfjn/Picture3.png" alt="Samuel Asa Chenekan, Human Rights Director"
+              width="280" height="220" />
+          </div>
+          <div class="team-kente"></div>
+          <div class="team-info">
+            <h3>Samuel Asa Chenekan</h3>
+            <p class="team-role">Director, Human Rights and Child Advocacy</p>
+            <p class="team-bio">Born in Buchanan, Grand Bassa. 30+ years serving Liberia's most vulnerable. Founder of
+              CAFOL. Champion for Liberian children's rights.</p>
+            <div class="team-expertise">
+              <span class="expertise-tag">Human Rights</span>
+              <span class="expertise-tag">Child Protection</span>
+              <span class="expertise-tag">Advocacy</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card fade-in">
+          <div class="team-photo-wrap">
+            <img src="https://i.ibb.co/JjNKbBq1/Picture2.png" alt="John Okech Magero, Administration and ICT Director"
+              width="280" height="220" />
+          </div>
+          <div class="team-kente"></div>
+          <div class="team-info">
+            <h3>John Okech Magero</h3>
+            <p class="team-role">Director, Administration and ICT Services</p>
+            <p class="team-bio">20+ years across telecommunications and development in East and West Africa. Building the
+              digital backbone of a new Liberia.</p>
+            <div class="team-expertise">
+              <span class="expertise-tag">Operations</span>
+              <span class="expertise-tag">ICT</span>
+              <span class="expertise-tag">Infrastructure</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card fade-in">
+          <div class="team-photo-wrap">
+            <img src="https://i.ibb.co/FLdgSNg4/file-0000000020fc7246a4d1b36888fbd97c.png"
+              alt="Sylvia Tolbert, Co-Founder and Manpower Development Director" width="280" height="220" />
+          </div>
+          <div class="team-kente"></div>
+          <div class="team-info">
+            <h3>Sylvia Tolbert</h3>
+            <p class="team-role">Co-Founder and Manpower Development Director</p>
+            <p class="team-bio">Co-founder and spiritual heartbeat of TJLF. Her compassion and faith-based leadership
+              create the nurturing environments where youth discover their identity.</p>
+            <div class="team-expertise">
+              <span class="expertise-tag">Spiritual Leadership</span>
+              <span class="expertise-tag">Mentorship</span>
+              <span class="expertise-tag">Hospitality</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:3rem;">
+        <a href="about.html" class="btn btn-outline-blue" id="team-full-btn">Meet the Full Team →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PARTNERS SECTION
+  ============================================================ -->
+  <section class="partners-section" id="partners">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Our Partners and Allies</span>
+        <h2 class="section-title">United in Purpose,<br>Diverse in Strength</h2>
+        <p class="section-desc">From Monrovia to Washington D.C., from London to Nairobi, our global network of
+          partners shares one vision: a Liberia where every young person has the opportunity to thrive.</p>
+      </div>
+      <div class="partners-grid">
+        <div class="partner-category fade-in">
+          <h4>🎓 Educational Partners</h4>
+          <p>Howard University, American University, Georgia Tech, Johns Hopkins, Cambridge University, Oxford
+            University, London School of Economics, University of Liberia, Cuttington University</p>
+        </div>
+        <div class="partner-category fade-in">
+          <h4>🤝 Development and Humanitarian</h4>
+          <p>Children Against Force Labor (CAFOL), Crossroads Africa Inc., LIBSEIG Consultant Group, Multi Tech
+            Systems, Road Equipment Construction and Logistics (RECOLS)</p>
+        </div>
+        <div class="partner-category fade-in">
+          <h4>💼 Financial and Investment</h4>
+          <p>Paradise Investment Group, Liberty Investment and Guaranty Company (LIGCO), African Finance Regulatory
+            Authority, Wealth Advisors Consult, QuantumXchange LLC</p>
+        </div>
+        <div class="partner-category fade-in">
+          <h4>🌍 Regional and Legal</h4>
+          <p>Garnett and Associates (Legal), Serving the Mano River Union, AfricAir Aviation Services, GB Group Global
+            LLC, Global Influence Limited</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CALL TO ACTION SECTION
+  ============================================================ -->
+  <section class="cta-section" id="action">
+    <div class="container">
+      <span class="section-label" style="color:var(--gold-light); justify-content:center;">Join the Movement</span>
+      <h2 class="section-title light" style="font-size:2.8rem; text-align:center;">
+        Liberia's Future is Being Written<br>
+        <span style="color:var(--gold-light);">Will You Be Part of This Story?</span>
+      </h2>
+      <p class="section-desc light" style="text-align:center; margin:1rem auto 0;">
+        Every dollar donated, every hour volunteered, every partnership forged becomes a young Liberian rising. Choose
+        how you want to make history.
+      </p>
+      <div class="cta-icons">
+        <a href="support.html" class="cta-option" id="cta-donate-btn">
+          <span class="cta-opt-icon">💝</span>
+          <h4>Donate</h4>
+          <p>Fund education, culture and leadership programs</p>
+        </a>
+        <a href="get-involved.html" class="cta-option" id="cta-volunteer-btn">
+          <span class="cta-opt-icon">✊</span>
+          <h4>Volunteer</h4>
+          <p>Share your skills with Liberian youth directly</p>
+        </a>
+        <a href="about.html#partners" class="cta-option" id="cta-partner-btn">
+          <span class="cta-opt-icon">🤝</span>
+          <h4>Partner With Us</h4>
+          <p>Institutional partnerships for lasting impact</p>
+        </a>
+        <a href="contact.html" class="cta-option" id="cta-contact-btn">
+          <span class="cta-opt-icon">📬</span>
+          <h4>Get in Touch</h4>
+          <p>Talk to us about how you can help</p>
+        </a>
+      </div>
+      <div class="cta-section .btn-group"
+        style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:2rem;">
+        <a href="support.html" class="btn btn-gold" id="cta-main-donate">Donate to Liberia's Future</a>
+        <a href="contact.html" class="btn btn-secondary" id="cta-main-contact">Contact Our Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT SECTION
+  ============================================================ -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="contact-info-panel">
+            <span class="section-label">Get in Touch</span>
+            <h3>We'd Love to Hear from You</h3>
+            <p>Whether you want to support our work, partner with us, or simply learn more about Liberia's most exciting
+              youth movement, our team is ready to connect.</p>
+            <div class="contact-items">
+              <div class="contact-item">
+                <div class="ci-icon">📍</div>
+                <div>
+                  <h4>Location</h4>
+                  <p>Monrovia, Liberia<br>Serving All 15 Counties</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="ci-icon">📧</div>
+                <div>
+                  <h4>Email</h4>
+                  <p><a href="mailto:info@joshualegacyfoundation.org" style="color:var(--red);">info@joshualegacyfoundation.org</a></p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="ci-icon">📞</div>
+                <div>
+                  <h4>Phone</h4>
+                  <p><a href="tel:+231772257667" style="color:var(--red);">+231 772 257 667</a></p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="ci-icon">🌍</div>
+                <div>
+                  <h4>Point of Contact</h4>
+                  <p>Mr. John Magero</p>
+                </div>
+              </div>
+            </div>
+            <div class="contact-proverb">
+              <p>"A single conversation across the table is worth a hundred letters." — Liberian Proverb</p>
+              <span>We believe in the power of direct connection</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/tolbertinnovationhub@gmail.com"
+            method="POST">
+            <h3 style="color:var(--blue); margin-bottom:1.5rem; font-size:1.4rem;">Send Us a Message</h3>
+            <div class="form-group">
+              <label for="contact-name">Your Full Name</label>
+              <input type="text" id="contact-name" name="full_name" placeholder="e.g. Fatima Keller" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" name="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-interest">I Am Interested In</label>
+              <select id="contact-interest" name="interest">
+                <option value="">Select Your Interest</option>
+                <option value="donate">Making a Donation</option>
+                <option value="volunteer">Volunteering</option>
+                <option value="partner">Institutional Partnership</option>
+                <option value="programs">Learning About Programs</option>
+                <option value="media">Media and Press</option>
+                <option value="other">Other Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Your Message</label>
+              <textarea id="contact-message" name="message"
+                placeholder="Tell us how you'd like to be part of Liberia's transformation..." rows="5"
+                required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="contact-submit-btn" style="width:100%;">Send Message
+              🇱🇷</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NEWSLETTER
+  ============================================================ -->
+  <section class="newsletter-section" id="newsletter">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <h3>Stay Connected with Liberia's Movement</h3>
+          <p>Get stories of transformation, cultural updates, and opportunities to support our work directly to your
+            inbox.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" action="https://formspree.io/f/tolbertinnovationhub@gmail.com"
+          method="POST">
+          <input type="email" id="newsletter-email" name="email" placeholder="Enter your email address" required>
+          <button type="submit" class="btn btn-gold" id="newsletter-submit-btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PARTNERS and TRUST
+  ============================================================ -->
+  <section class="partners-section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Our Global Network</span>
+        <h2 class="section-title">Trusted by Partners and Communities</h2>
+        <p class="section-desc">We collaborate with local leaders, international organizations, and the Liberian
+          diaspora to create sustainable impact.</p>
+      </div>
+      <div class="partners-grid">
+        <div class="partner-logo"><span>Liberian Ministry of Youth and Sports</span></div>
+        <div class="partner-logo"><span>United Nations (UNDP) Liberia</span></div>
+        <div class="partner-logo"><span>Mano River Union</span></div>
+        <div class="partner-logo"><span>Liberian Diaspora Network</span></div>
+        <div class="partner-logo"><span>ECOWAS Youth Council</span></div>
+        <div class="partner-logo"><span>Monrovia City Corporation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FINAL CTA
+  ============================================================ -->
+  <section class="home-final-cta">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-content">
+          <h2>Ready to Transform a Life?</h2>
+          <p>Your support provides the tools, mentorship, and cultural anchoring every young Liberian needs to succeed.
+          </p>
+          <div class="cta-buttons">
+            <a href="support.html" class="btn btn-gold">Donate Now</a>
+            <a href="contact.html" class="btn btn-secondary">Discuss Partnership</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="footer-top"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Joshua Legacy Foundation</h4>
+          <p class="tagline">"Crafting Leaders. Celebrating Culture. Creating Transformation."</p>
+          <p>
+            Born from Liberian soil, raised by African wisdom, driven by the belief that every young Liberian carries
+            the destiny of a nation inside them. We are not just building leaders. We are rebuilding Liberia.
+          </p>
+          <div class="social-links">
+            <a href="#" title="Facebook" id="social-fb" aria-label="Facebook">f</a>
+            <a href="#" title="Twitter/X" id="social-tw" aria-label="Twitter">𝕏</a>
+            <a href="#" title="Instagram" id="social-ig" aria-label="Instagram">📷</a>
+            <a href="#" title="YouTube" id="social-yt" aria-label="YouTube">▶</a>
+            <a href="#" title="LinkedIn" id="social-li" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="corporate-profile.html">Corporate Profile</a></li>
+            <li><a href="identity-project.html">Identity Project</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="culture.html">Our Culture</a></li>
+            <li><a href="stories.html">Stories</a></li>
+            <li><a href="impact.html">Impact</a></li>
+            <li><a href="goals.html">Our Goals</a></li>
+            <li><a href="addition.html">Program Overview</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Get Involved</h5>
+          <ul>
+            <li><a href="support.html">Donate Now</a></li>
+            <li><a href="get-involved.html">Volunteer</a></li>
+            <li><a href="about.html#partners">Partner With Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="addition.html">Program Overview</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact Info</h5>
+          <div class="footer-contact-info">
+            <p><strong>Location:</strong> Monrovia, Liberia</p>
+            <p><strong>Phone:</strong> +231 772 257 667</p>
+            <p><strong>Email:</strong> info@joshualegacyfoundation.org</p>
+            <p><strong>Point of Contact:</strong> Mr. John Magero</p>
+            <p>Serving all 15 counties of Liberia and the Mano River Union</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="footerYear"></span> Joshua Legacy Foundation | Monrovia, Liberia | All Rights
+        Reserved | <em>Rooted in Culture. Rising in Excellence.</em> &#127473;&#127479; | Powered by
+        Tolbert Innovation Hub</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
