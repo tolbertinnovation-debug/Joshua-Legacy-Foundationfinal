@@ -135,15 +135,17 @@ Headings use Fraunces, body text uses Inter (both from Google Fonts).
 
 ### Form Integration
 
-**Contact Form**: Connect to backend service:
-```html
-<form action="https://formspree.io/f/YOUR_ID" method="POST">
-```
+All forms (contact, get involved, newsletter) post to [FormSubmit](https://formsubmit.co),
+which emails each submission to **tolbertinnovationhub@gmail.com**. No account is needed.
 
-**Newsletter**: Integrate email service:
-```html
-<form action="YOUR_MAILCHIMP_URL" method="POST">
-```
+- **First-time activation:** the first submission sends an activation email to that inbox.
+  Click the link in it once; after that, every submission arrives as an email.
+- **Change the recipient:** replace the address in every `formsubmit.co/...` form action
+  (search the `.html` files and `tools/build_layout.py`), then activate the new address.
+- **Hide the address (optional):** after activation, FormSubmit gives a random alias. Use it
+  in place of the email address in the form actions.
+- If sending ever fails, the site opens the visitor's email app with their message
+  addressed to info@joshualegacyfoundation.org, so nothing is lost.
 
 ## Design Features
 

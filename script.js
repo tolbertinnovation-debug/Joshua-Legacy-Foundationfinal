@@ -239,14 +239,31 @@
         status.className = 'form-status';
         status.textContent = '';
 
-        fetch(form.action, {
+        var data = new FormData(form);
+        // Spam trap: real visitors never fill the hidden _honey field
+        if (data.get('_honey')) { form.reset(); if (btn) { btn.disabled = false; btn.innerHTML = original; } return; }
+        var isNews = form.classList.contains('newsletter-form');
+        data.set('_subject', (form.getAttribute('data-subject') || (isNews ? 'Newsletter sign-up' : 'Website enquiry')) +
+          ' — joshualegacyfoundation.org');
+        data.set('_template', 'table');
+        data.set('_captcha', 'false');
+        if (data.get('email')) data.set('_replyto', data.get('email'));
+        data.set('page', document.title);
+
+        // FormSubmit answers JSON on its /ajax/ endpoint
+        var endpoint = form.action.replace('://formsubmit.co/', '://formsubmit.co/ajax/').replace('/ajax/ajax/', '/ajax/');
+
+        fetch(endpoint, {
           method: 'POST',
-          body: new FormData(form),
+          body: data,
           headers: { Accept: 'application/json' }
         }).then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json().catch(function () { return {}; }).then(function (json) {
+            if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || ('HTTP ' + res.status));
+          });
+        }).then(function () {
           status.classList.add('ok');
-          status.textContent = form.classList.contains('newsletter-form')
+          status.textContent = isNews
             ? 'Thank you! You’re on the list.'
             : 'Thank you! Your message has been sent. We’ll be in touch soon.';
           form.reset();
