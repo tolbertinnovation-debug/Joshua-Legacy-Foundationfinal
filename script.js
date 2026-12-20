@@ -292,6 +292,28 @@
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     /* ---------------------------------------------------------------
+       Hero: gentle depth parallax on the photo collage (pointer devices)
+       --------------------------------------------------------------- */
+    var hero = document.querySelector('.h-hero');
+    if (hero && window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var raf = 0;
+      hero.addEventListener('pointermove', function (e) {
+        if (raf) return;
+        raf = window.requestAnimationFrame(function () {
+          raf = 0;
+          var r = hero.getBoundingClientRect();
+          hero.style.setProperty('--mx', (((e.clientX - r.left) / r.width) - 0.5).toFixed(3));
+          hero.style.setProperty('--my', (((e.clientY - r.top) / r.height) - 0.5).toFixed(3));
+        });
+      });
+      hero.addEventListener('pointerleave', function () {
+        hero.style.setProperty('--mx', 0);
+        hero.style.setProperty('--my', 0);
+      });
+    }
+
+    /* ---------------------------------------------------------------
        Reading progress bar + back-to-top button
        --------------------------------------------------------------- */
     var bar = document.querySelector('.scroll-progress span');

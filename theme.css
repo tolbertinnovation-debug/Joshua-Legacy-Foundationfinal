@@ -1231,3 +1231,186 @@ img { image-rendering: auto; }
 .h-hero h1 { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.4rem); }
 .h-hero-visual { min-height: 600px; }
 @media (max-width: 560px) { .h-hero .h-pillars-line li::after { display: none; } }
+
+/* ==========================================================================
+   HERO — "Crossing the Jordan"
+   Living aurora, a flowing gold river, arched photo frames, rotating seal
+   ========================================================================== */
+.h-hero {
+  background:
+    radial-gradient(120% 80% at 50% 0%, #0E2654 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+}
+.h-hero::before { /* starfield dots, fading toward the river */
+  opacity: .55; background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(90% 70% at 70% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(90% 70% at 70% 30%, #000 20%, transparent 75%);
+}
+.h-hero > .container { position: relative; z-index: 1; }
+
+.h-hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.h-hero-bg .aurora { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; will-change: transform; }
+.h-hero-bg .a1 { width: 46vw; height: 46vw; max-width: 720px; max-height: 720px; right: -10vw; top: -18vw; background: radial-gradient(circle, rgba(207, 35, 64, .9), transparent 65%); }
+.h-hero-bg .a2 { width: 40vw; height: 40vw; max-width: 620px; max-height: 620px; left: -14vw; bottom: -12vw; background: radial-gradient(circle, rgba(212, 162, 63, .55), transparent 65%); }
+.h-hero-bg .a3 { width: 34vw; height: 34vw; max-width: 520px; max-height: 520px; left: 38%; top: 18%; background: radial-gradient(circle, rgba(46, 92, 190, .55), transparent 65%); opacity: .45; }
+.h-hero-star { position: absolute; right: -6vw; top: 50%; width: min(70vw, 980px); transform: translateY(-50%) rotate(-10deg); color: rgba(235, 203, 134, .07); }
+.h-river { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(150px, 16vw, 240px); bottom: clamp(70px, 8vw, 120px); }
+.h-river path { fill: none; stroke: rgba(235, 203, 134, .55); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 6 14; }
+.h-river path:nth-child(2) { stroke: rgba(235, 203, 134, .35); }
+.h-river path:nth-child(3) { stroke: rgba(255, 255, 255, .22); }
+.h-river path:nth-child(4) { stroke: rgba(207, 35, 64, .55); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .h-hero-bg .a1 { animation: drift1 22s ease-in-out infinite alternate; }
+  .h-hero-bg .a2 { animation: drift2 26s ease-in-out infinite alternate; }
+  .h-hero-bg .a3 { animation: drift3 30s ease-in-out infinite alternate; }
+  .h-river path { animation: flow 18s linear infinite; }
+  .h-river path:nth-child(2) { animation-duration: 24s; animation-direction: reverse; }
+  .h-river path:nth-child(3) { animation-duration: 30s; }
+  .h-river path:nth-child(4) { animation-duration: 36s; animation-direction: reverse; }
+  .h-hero-star { animation: starturn 120s linear infinite; }
+  .h-seal > svg { animation: spin 40s linear infinite; }
+}
+@keyframes drift1 { to { transform: translate(-8vw, 6vw) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(10vw, -6vw) scale(1.1); } }
+@keyframes drift3 { to { transform: translate(-12vw, 8vw) scale(.9); } }
+@keyframes flow { to { stroke-dashoffset: -400; } }
+@keyframes starturn { to { transform: translateY(-50%) rotate(350deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Headline: gold gradient on the promise */
+.h-hero h1 em {
+  background: linear-gradient(100deg, #F3DDA6 0%, var(--gold-500) 45%, #E8B964 70%, #F6E4B5 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-right: .08em;
+}
+.h-eyebrow { background: rgba(255, 255, 255, .06); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.h-hero .h-pillars-line li { color: rgba(235, 203, 134, .9); }
+
+/* Arched collage -------------------------------------------------------------- */
+.h-hero-visual { min-height: 620px; transform: translate3d(calc(var(--mx, 0) * -6px), calc(var(--my, 0) * -6px), 0); transition: transform .6s var(--ease); }
+.h-photo { border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 50px 90px -35px rgba(0, 0, 0, .75), 0 0 0 6px rgba(255, 255, 255, .03); }
+.h-photo-a { left: 5%; top: 2%; width: 54%; height: 90%; border-radius: 999px 999px 32px 32px; }
+.h-photo-b { right: 0; top: 4%; width: 36%; height: auto; aspect-ratio: 1; border-radius: 50%; }
+.h-photo-c { right: 0; bottom: 2%; width: 36%; height: 46%; border-radius: 28px 28px 120px 28px; }
+.h-photo-a, .h-photo-b, .h-photo-c { transition: transform .8s var(--ease); }
+.h-photo-a { transform: translate3d(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 10px), 0); }
+.h-photo-b { transform: translate3d(calc(var(--mx, 0) * 22px), calc(var(--my, 0) * 18px), 0); }
+.h-photo-c { transform: translate3d(calc(var(--mx, 0) * 16px), calc(var(--my, 0) * 22px), 0); }
+.h-arch-line {
+  position: absolute; left: 0; top: 7%; width: 54%; height: 90%;
+  border: 1px solid rgba(235, 203, 134, .45); border-radius: 999px 999px 32px 32px;
+}
+.h-seal {
+  position: absolute; z-index: 3; left: -2%; top: 8%; width: 124px; height: 124px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: rgba(6, 21, 48, .55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgba(235, 203, 134, .35); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .7);
+}
+.h-seal > svg { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+.h-seal text { font: 600 9.4px var(--font-body); letter-spacing: .12em; text-transform: uppercase; fill: var(--gold-300); }
+.h-seal .core { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--red-600); color: #fff; box-shadow: 0 0 0 6px rgba(183, 20, 47, .2); }
+.h-seal .core .icon { width: 20px; height: 20px; }
+.h-badge {
+  left: 0; bottom: 6%;
+  background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, .6);
+}
+
+/* Stats sit on a glass rail above the river */
+.h-hero .h-stats {
+  position: relative; margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  border: 1px solid rgba(255, 255, 255, .1); border-bottom: 0; border-radius: 24px 24px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.h-hero .h-stat { padding: 1.9rem 1.75rem 2.1rem; }
+.h-hero .h-stat:first-child { padding-left: 1.75rem; }
+.h-hero .h-stat .num { background: linear-gradient(180deg, #fff 30%, rgba(255, 255, 255, .7)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (max-width: 1000px) {
+  .h-hero-visual { min-height: 480px; margin-inline: auto; width: 100%; }
+  .h-seal { left: 0; }
+}
+@media (max-width: 640px) {
+  .h-hero-visual { min-height: 380px; }
+  .h-seal { width: 96px; height: 96px; top: 2%; }
+  .h-seal .core { width: 36px; height: 36px; }
+  .h-arch-line { display: none; }
+  .h-hero .h-stat, .h-hero .h-stat:first-child { padding: 1.4rem 1.1rem; }
+  .h-hero .h-stat:nth-child(odd) { border-left: 0; }
+}
+
+/* ==========================================================================
+   SECTION BACKGROUNDS — one visual language from hero to footer
+   ========================================================================== */
+
+/* Dark sections: deep navy with aurora glows and a faint starfield */
+.on-dark {
+  overflow: hidden;
+  background:
+    radial-gradient(700px 480px at 100% 0%, rgba(207, 35, 64, .28), transparent 62%),
+    radial-gradient(640px 460px at 0% 100%, rgba(212, 162, 63, .16), transparent 62%),
+    radial-gradient(120% 90% at 50% 0%, #0E2654 0%, var(--navy-900) 50%, var(--navy-950) 100%);
+}
+.on-dark:not(.h-culture)::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .1) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(80% 70% at 85% 15%, #000, transparent 70%);
+  mask-image: radial-gradient(80% 70% at 85% 15%, #000, transparent 70%);
+}
+
+/* Warm cream sections: soft light pools and a woven-thread texture */
+.h-stemach {
+  position: relative; isolation: isolate; overflow: hidden;
+  background:
+    radial-gradient(800px 420px at 0% 0%, rgba(255, 255, 255, .75), transparent 65%),
+    radial-gradient(700px 420px at 100% 100%, rgba(212, 162, 63, .12), transparent 65%),
+    var(--cream-100);
+}
+.h-stemach::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(10, 31, 68, .035) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, rgba(183, 20, 47, .03) 0 1px, transparent 1px 14px);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 55%);
+  mask-image: linear-gradient(180deg, #000, transparent 55%);
+}
+
+/* Light sections: a gentle wash so no band reads as flat white */
+.h-section:not(.h-stemach):not(.on-dark):not(.h-hero) {
+  background:
+    radial-gradient(900px 380px at 50% 0%, rgba(255, 255, 255, .9), transparent 70%),
+    var(--cream-50);
+}
+/* Where two light sections meet, a gold star ornament marks the seam */
+.h-section:not(.h-stemach):not(.on-dark) + .h-section:not(.h-stemach):not(.on-dark)::before {
+  content: ''; position: absolute; top: 0; left: 50%; width: min(420px, 60vw); height: 1px; transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--gold-300), transparent);
+}
+.h-section:not(.h-stemach):not(.on-dark) + .h-section:not(.h-stemach):not(.on-dark)::after {
+  content: ''; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; transform: translateX(-50%);
+  background: var(--gold-500);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* Join card: the river flows through it too */
+.h-join-card {
+  background:
+    radial-gradient(700px 400px at 100% 0%, rgba(207, 35, 64, .45), transparent 60%),
+    radial-gradient(600px 360px at 0% 100%, rgba(212, 162, 63, .18), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-dasharray='6 14' stroke-width='1.4'%3E%3Cpath stroke='rgba(235,203,134,.35)' d='M0 120 C 200 70, 380 170, 600 115 S 1000 60, 1200 105'/%3E%3Cpath stroke='rgba(255,255,255,.14)' d='M0 150 C 220 100, 420 200, 620 145 S 1010 90, 1200 135'/%3E%3Cpath stroke='rgba(207,35,64,.4)' d='M0 178 C 240 132, 460 220, 640 175 S 1020 120, 1200 165'/%3E%3C/g%3E%3C/svg%3E") bottom / 100% 24% no-repeat,
+    var(--navy-900);
+}
+
+/* Inner page headers: the same aurora warmth over the photo */
+.page-header.has-photo {
+  background:
+    radial-gradient(700px 420px at 100% 0%, rgba(207, 35, 64, .35), transparent 62%),
+    linear-gradient(100deg, rgba(6, 21, 48, .96) 0%, rgba(10, 31, 68, .86) 45%, rgba(10, 31, 68, .55) 75%, rgba(158, 16, 40, .4) 100%),
+    var(--ph) var(--ph-pos, center) / cover no-repeat !important;
+}
+
+/* The join card section hugs its neighbour: no seam ornament there */
+#action::before, #action::after { display: none; }
