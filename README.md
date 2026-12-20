@@ -19,12 +19,25 @@ The site showcases:
 ## File Structure
 
 ```
-├── index.html        # Main website with all sections
-├── styles.css        # Complete responsive styling
-├── script.js         # Interactive features and forms
-├── README.md         # This documentation
-└── images/          # Folder for website images (to be added)
+├── index.html               # Homepage
+├── *.html                   # Inner pages (about, programs, culture, stories, impact, support, contact, …)
+├── styles.css               # Original component styles used by the inner pages
+├── theme.css                # 2026 design system: tokens, header, drawer, footer, page headers, homepage
+├── script.js                # Drawer, reveal-on-scroll, counters, proverb carousel, forms
+└── tools/build_layout.py    # Writes the shared header, drawer, footer and icons into every page
 ```
+
+### Shared header, menu and footer
+
+The header, slide-out menu, footer and icon set are identical on every page and are
+generated. To change a nav link, contact detail or footer text, edit the templates at the
+top of `tools/build_layout.py` and run:
+
+```bash
+python3 tools/build_layout.py
+```
+
+Do not edit the regions between `<!-- layout:… -->` markers by hand: they are overwritten.
 
 ## Getting Started
 
@@ -101,15 +114,17 @@ Update in `index.html`:
 - Service areas: All 15 counties of Liberia + Mano River Union
 - Contact email: info@joshualegacy.org
 
-### Color Scheme
-Edit CSS variables in `styles.css`:
+### Color Scheme & Type
+Design tokens live at the top of `theme.css`:
 ```css
 :root {
-    --primary-color: #2c5f7f;      /* Main blue */
-    --secondary-color: #ff6b35;    /* Orange accent */
-    --accent-color: #ffd60a;       /* Yellow highlight */
+    --navy-900: #0A1F44;   /* Liberian navy: headings, dark sections */
+    --red-600:  #B7142F;   /* Liberian red: primary actions, accents */
+    --gold-500: #D4A23F;   /* Warm gold: highlights on dark */
+    --cream-50: #FCFAF5;   /* Page background */
 }
 ```
+Headings use Fraunces, body text uses Inter (both from Google Fonts).
 
 ### Content Updates
 - **Mission Statement**: Update hero section tagline

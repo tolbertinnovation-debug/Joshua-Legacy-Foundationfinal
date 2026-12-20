@@ -1,211 +1,277 @@
-/* ============================================================
-   JOSHUA LEGACY FOUNDATION — Main Script
-   Navigation Drawer · Forms · Scroll FX · Animations
-   ============================================================ */
+/* ==========================================================================
+   JOSHUA LEGACY FOUNDATION — site script
+   Drawer navigation · header state · reveal on scroll · counters ·
+   proverb carousel · form submission
+   ========================================================================== */
+(function () {
+  'use strict';
 
-document.addEventListener('DOMContentLoaded', function () {
+  var doc = document.documentElement;
+  doc.classList.remove('no-js');
+  doc.classList.add('js');
 
-  /* ============================================================
-     NAVIGATION DRAWER — works on all screen sizes
-     ============================================================ */
-  const toggleBtn = document.getElementById('menuToggleBtn');
-  const drawer    = document.getElementById('navDrawer');
-  const backdrop  = document.getElementById('navBackdrop');
-  const closeBtn  = document.getElementById('drawerCloseBtn');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FALLBACK_EMAIL = 'info@joshualegacyfoundation.org';
 
-  function openDrawer() {
-    if (!drawer) return;
-    drawer.classList.add('active');
-    if (backdrop) backdrop.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    if (toggleBtn) {
-      toggleBtn.classList.add('active');
-      toggleBtn.setAttribute('aria-expanded', 'true');
-    }
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
   }
 
-  function closeDrawer() {
-    if (!drawer) return;
-    drawer.classList.remove('active');
-    if (backdrop) backdrop.classList.remove('active');
-    document.body.style.overflow = '';
-    if (toggleBtn) {
-      toggleBtn.classList.remove('active');
-      toggleBtn.setAttribute('aria-expanded', 'false');
-    }
-  }
+  ready(function () {
 
-  // Toggle on hamburger click
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
+    /* ---------------------------------------------------------------
+       Drawer
+       --------------------------------------------------------------- */
+    var toggleBtn = document.getElementById('menuToggleBtn');
+    var drawer = document.getElementById('navDrawer');
+    var backdrop = document.getElementById('navBackdrop');
+    var closeBtn = document.getElementById('drawerCloseBtn');
+    var lastFocus = null;
+
+    function focusables() {
+      return drawer ? drawer.querySelectorAll('a[href], button:not([disabled])') : [];
+    }
+
+    function openDrawer() {
+      if (!drawer) return;
+      lastFocus = document.activeElement;
+      drawer.classList.add('active');
+      if (backdrop) backdrop.classList.add('active');
+      document.body.classList.add('drawer-open');
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+      setTimeout(function () { if (closeBtn) closeBtn.focus(); }, 60);
+    }
+
+    function closeDrawer() {
+      if (!drawer || !drawer.classList.contains('active')) return;
+      drawer.classList.remove('active');
+      if (backdrop) backdrop.classList.remove('active');
+      document.body.classList.remove('drawer-open');
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    if (toggleBtn) toggleBtn.addEventListener('click', function () {
       drawer && drawer.classList.contains('active') ? closeDrawer() : openDrawer();
     });
-  }
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeDrawer);
+    if (drawer) drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeDrawer); });
 
-  // Close on ✕ button inside drawer
-  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-
-  // Close on backdrop click
-  if (backdrop) backdrop.addEventListener('click', closeDrawer);
-
-  // Close when a drawer link is clicked
-  document.querySelectorAll('.drawer-nav a').forEach(function (link) {
-    link.addEventListener('click', closeDrawer);
-  });
-
-  // Close on Escape key
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeDrawer();
-  });
-
-  /* ============================================================
-     SMOOTH SCROLL — anchor (#) links
-     ============================================================ */
-  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      var target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        closeDrawer();
-        setTimeout(function () {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 50);
+    document.addEventListener('keydown', function (e) {
+      if (!drawer || !drawer.classList.contains('active')) return;
+      if (e.key === 'Escape') { closeDrawer(); return; }
+      if (e.key === 'Tab') {
+        var f = focusables();
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-  });
 
-  /* ============================================================
-     CONTACT FORM — inline feedback (no alert)
-     ============================================================ */
-  var contactForm = document.querySelector('.contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var btn = this.querySelector('[type=submit]');
-      var orig = btn.textContent;
-      btn.textContent = '✓ Message Sent!';
-      btn.style.background = '#1A5C2A';
-      btn.disabled = true;
-      setTimeout(function () {
-        contactForm.reset();
-        btn.textContent = orig;
-        btn.style.background = '';
-        btn.disabled = false;
-      }, 3500);
-    });
-  }
-
-  /* ============================================================
-     NEWSLETTER FORM — inline feedback
-     ============================================================ */
-  var newsletterForm = document.querySelector('.newsletter-form');
-  if (newsletterForm) {
-    newsletterForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var btn = this.querySelector('button[type=submit]');
-      var orig = btn.textContent;
-      btn.textContent = '✓ Subscribed!';
-      btn.style.background = '#1A5C2A';
-      btn.disabled = true;
-      setTimeout(function () {
-        newsletterForm.reset();
-        btn.textContent = orig;
-        btn.style.background = '';
-        btn.disabled = false;
-      }, 3000);
-    });
-  }
-
-  /* ============================================================
-     SCROLL FX: navbar shadow + active quick-link highlight
-     ============================================================ */
-  var navbar = document.getElementById('navbar');
-
-  function updateNavOnScroll() {
-    if (navbar) {
-      navbar.style.boxShadow = window.scrollY > 50
-        ? '0 4px 32px rgba(0,40,104,.5)'
-        : '0 2px 20px rgba(0,40,104,.3)';
+    /* ---------------------------------------------------------------
+       Header state on scroll
+       --------------------------------------------------------------- */
+    var header = document.getElementById('navbar');
+    function onScroll() {
+      if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
     }
-  }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-  window.addEventListener('scroll', updateNavOnScroll, { passive: true });
-  updateNavOnScroll();
+    /* ---------------------------------------------------------------
+       Reveal on scroll
+       --------------------------------------------------------------- */
+    var revealEls = document.querySelectorAll('.fade-in, .reveal');
+    if (revealEls.length && 'IntersectionObserver' in window && !reduceMotion) {
+      var revealObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          // stagger siblings that enter together
+          var el = entry.target;
+          var siblings = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) {
+            return c.classList.contains('reveal') || c.classList.contains('fade-in');
+          }) : [];
+          var idx = Math.max(0, siblings.indexOf(el));
+          el.style.transitionDelay = Math.min(idx, 6) * 70 + 'ms';
+          el.classList.add('visible');
+          revealObs.unobserve(el);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { revealObs.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('visible'); });
+    }
 
-  /* ============================================================
-     FADE-IN ON SCROLL — .fade-in elements
-     ============================================================ */
-  var faders = document.querySelectorAll('.fade-in');
-  if (faders.length && 'IntersectionObserver' in window) {
-    var fadeObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          fadeObs.unobserve(entry.target);
-        }
+    /* ---------------------------------------------------------------
+       Counters: [data-count] (homepage) and legacy .stat-num
+       --------------------------------------------------------------- */
+    function format(n) { return Math.round(n).toLocaleString('en-US'); }
+
+    function runCounter(el, target, render) {
+      if (reduceMotion) { render(target); return; }
+      var start = null, duration = 1600;
+      function frame(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        render(target * eased);
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    var counterEls = [];
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      var suffix = el.getAttribute('data-suffix') || '';
+      if (isNaN(target)) return;
+      counterEls.push({ el: el, go: function () {
+        runCounter(el, target, function (v) {
+          el.innerHTML = format(v) + (suffix ? '<sup>' + suffix + '</sup>' : '');
+        });
+      } });
+    });
+    document.querySelectorAll('.stat-num').forEach(function (el) {
+      var text = el.textContent;
+      var target = parseFloat(text.replace(/[^0-9.]/g, ''));
+      var suffix = text.replace(/[0-9.,\s]/g, '');
+      if (isNaN(target)) return;
+      counterEls.push({ el: el, go: function () {
+        runCounter(el, target, function (v) { el.textContent = format(v) + suffix; });
+      } });
+    });
+
+    if (counterEls.length && 'IntersectionObserver' in window) {
+      var countObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          counterEls.forEach(function (c) { if (c.el === entry.target) c.go(); });
+          countObs.unobserve(entry.target);
+        });
+      }, { threshold: 0.6 });
+      counterEls.forEach(function (c) { countObs.observe(c.el); });
+    }
+
+    /* ---------------------------------------------------------------
+       Proverb carousel
+       --------------------------------------------------------------- */
+    document.querySelectorAll('[data-carousel]').forEach(function (stage) {
+      var slides = stage.querySelectorAll('.h-proverb-slide');
+      var section = stage.closest('section') || stage.parentElement;
+      var dotsWrap = section.querySelector('[data-dots]');
+      var prev = section.querySelector('[data-prev]');
+      var next = section.querySelector('[data-next]');
+      if (slides.length < 2) return;
+
+      var current = 0, timer = null, dots = [];
+
+      slides.forEach(function (_, i) {
+        if (!dotsWrap) return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Show proverb ' + (i + 1));
+        b.addEventListener('click', function () { show(i); restart(); });
+        dotsWrap.appendChild(b);
+        dots.push(b);
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
-    faders.forEach(function (el) { fadeObs.observe(el); });
-  } else {
-    // Fallback: show all immediately
-    faders.forEach(function (el) { el.classList.add('visible'); });
-  }
 
-  /* ============================================================
-     FOOTER YEAR
-     ============================================================ */
-  var yearEl = document.getElementById('footerYear');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+      function show(i) {
+        current = (i + slides.length) % slides.length;
+        slides.forEach(function (s, j) {
+          var on = j === current;
+          s.classList.toggle('is-active', on);
+          s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        });
+        dots.forEach(function (d, j) { d.setAttribute('aria-current', j === current ? 'true' : 'false'); });
+      }
+      function restart() {
+        if (reduceMotion) return;
+        clearInterval(timer);
+        timer = setInterval(function () { show(current + 1); }, 7000);
+      }
 
-  /* ============================================================
-     LAZY LOAD IMAGES — img[data-src]
-     ============================================================ */
-  var lazyImgs = document.querySelectorAll('img[data-src]');
-  if (lazyImgs.length && 'IntersectionObserver' in window) {
-    var imgObs = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var img = entry.target;
-          img.src = img.dataset.src;
-          img.removeAttribute('data-src');
-          obs.unobserve(img);
-        }
+      if (prev) prev.addEventListener('click', function () { show(current - 1); restart(); });
+      if (next) next.addEventListener('click', function () { show(current + 1); restart(); });
+      section.addEventListener('mouseenter', function () { clearInterval(timer); });
+      section.addEventListener('mouseleave', restart);
+      section.addEventListener('focusin', function () { clearInterval(timer); });
+
+      show(0);
+      restart();
+    });
+
+    /* ---------------------------------------------------------------
+       Forms: submit to the form's action; if that fails, fall back to
+       the visitor's email app so no message is ever lost silently.
+       --------------------------------------------------------------- */
+    function statusEl(form) {
+      var s = form.querySelector('.form-status');
+      if (!s) {
+        s = document.createElement('p');
+        s.className = 'form-status';
+        s.setAttribute('role', 'status');
+        s.setAttribute('aria-live', 'polite');
+        form.appendChild(s);
+      }
+      return s;
+    }
+
+    function mailtoFallback(form) {
+      var lines = [];
+      new FormData(form).forEach(function (value, key) {
+        if (value) lines.push(key.replace(/_/g, ' ') + ': ' + value);
+      });
+      var subject = form.getAttribute('data-subject') || 'Website enquiry';
+      return 'mailto:' + FALLBACK_EMAIL + '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+    }
+
+    document.querySelectorAll('form.contact-form, form.newsletter-form').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('[type=submit]');
+        var status = statusEl(form);
+        var original = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+        status.className = 'form-status';
+        status.textContent = '';
+
+        fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          status.classList.add('ok');
+          status.textContent = form.classList.contains('newsletter-form')
+            ? 'Thank you! You’re on the list.'
+            : 'Thank you! Your message has been sent. We’ll be in touch soon.';
+          form.reset();
+        }).catch(function () {
+          var href = mailtoFallback(form);
+          status.classList.add('err');
+          status.innerHTML = 'We couldn’t send that automatically, so we’re opening your email app instead. ' +
+            'If nothing opens, please email <a href="' + href + '">' + FALLBACK_EMAIL + '</a>.';
+          window.location.href = href;
+        }).then(function () {
+          if (btn) { btn.disabled = false; btn.innerHTML = original; }
+        });
       });
     });
-    lazyImgs.forEach(function (img) { imgObs.observe(img); });
-  }
 
-  /* ============================================================
-     COUNTER ANIMATION — .stat-num elements
-     ============================================================ */
-  function animateCount(el) {
-    var target = parseFloat(el.textContent.replace(/[^0-9.]/g, ''));
-    var suffix = el.textContent.replace(/[0-9.,]/g, '').trim();
-    if (isNaN(target)) return;
-    var start = 0;
-    var duration = 1800;
-    var step = 16;
-    var increment = target / (duration / step);
-    var timer = setInterval(function () {
-      start += increment;
-      if (start >= target) { start = target; clearInterval(timer); }
-      el.textContent = (Number.isInteger(target) ? Math.round(start) : start.toFixed(1)) + suffix;
-    }, step);
-  }
+    /* ---------------------------------------------------------------
+       Lazy images with data-src (legacy pages) + footer year
+       --------------------------------------------------------------- */
+    document.querySelectorAll('img[data-src]').forEach(function (img) {
+      img.loading = 'lazy';
+      img.src = img.getAttribute('data-src');
+      img.removeAttribute('data-src');
+    });
 
-  var statEls = document.querySelectorAll('.stat-num');
-  if (statEls.length && 'IntersectionObserver' in window) {
-    var statObs = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    statEls.forEach(function (el) { statObs.observe(el); });
-  }
-
-  console.log('Joshua Legacy Foundation ✓ Loaded');
-});
+    var yearEl = document.getElementById('footerYear');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  });
+})();
