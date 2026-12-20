@@ -290,5 +290,33 @@
 
     var yearEl = document.getElementById('footerYear');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    /* ---------------------------------------------------------------
+       In-page section nav: highlight the section in view
+       --------------------------------------------------------------- */
+    var subnav = document.querySelector('.p-subnav');
+    if (subnav && 'IntersectionObserver' in window) {
+      var links = {};
+      subnav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        var target = document.getElementById(a.getAttribute('href').slice(1));
+        if (target) links[target.id] = a;
+      });
+      var setActive = function (id) {
+        Object.keys(links).forEach(function (k) {
+          links[k].classList.toggle('is-active', k === id);
+          if (k === id) links[k].setAttribute('aria-current', 'true');
+          else links[k].removeAttribute('aria-current');
+        });
+        var a = links[id];
+        if (a && a.scrollIntoView && subnav.scrollWidth > subnav.clientWidth) {
+          var ul = a.closest('ul');
+          if (ul) ul.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+        }
+      };
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
+      }, { rootMargin: '-35% 0px -60% 0px' });
+      Object.keys(links).forEach(function (id) { spy.observe(document.getElementById(id)); });
+    }
   });
 })();

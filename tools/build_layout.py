@@ -15,36 +15,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 PAGES = [
-    "index.html", "about.html", "addition.html", "challenge.html", "contact.html",
-    "corporate-profile.html", "culture.html", "get-in-touch.html", "get-involved.html",
-    "goals.html", "identity-project.html", "impact.html", "programs.html",
-    "stories.html", "support-donate.html", "support.html", "team.html",
+    "index.html", "about.html", "team.html", "development-model.html", "impact.html",
+    "education.html", "culture.html", "identity-project.html", "community.html",
+    "innovation.html", "programs.html", "partnerships.html", "news.html",
+    "get-involved.html", "support.html", "support-donate.html", "contact.html",
+    "corporate-profile.html", "stories.html",
 ]
 
 # Page -> which nav item is "current"
-ACTIVE = {
-    "index.html": "index.html",
-    "about.html": "about.html", "team.html": "team.html",
-    "corporate-profile.html": "corporate-profile.html",
-    "goals.html": "goals.html",
-    "programs.html": "programs.html", "addition.html": "addition.html",
-    "challenge.html": "programs.html",
-    "identity-project.html": "identity-project.html",
-    "culture.html": "culture.html",
-    "stories.html": "stories.html",
-    "impact.html": "impact.html",
-    "support.html": "support.html", "support-donate.html": "support.html",
-    "get-involved.html": "get-involved.html",
-    "contact.html": "contact.html", "get-in-touch.html": "contact.html",
-}
+ACTIVE = {p: p for p in PAGES}
+ACTIVE.update({
+    "support-donate.html": "support.html",
+    "stories.html": "news.html",
+    "corporate-profile.html": "about.html",
+})
 
 PRIMARY = [
     ("about.html", "About"),
-    ("programs.html", "Programs"),
+    ("development-model.html", "Our Model"),
+    ("education.html", "Education"),
     ("culture.html", "Culture"),
-    ("stories.html", "Stories"),
-    ("impact.html", "Impact"),
-    ("get-involved.html", "Get Involved"),
+    ("community.html", "Communities"),
+    ("programs.html", "Programs"),
 ]
 
 DRAWER = [
@@ -52,20 +44,23 @@ DRAWER = [
         ("index.html", "Home"),
         ("about.html", "About Us"),
         ("team.html", "Our Team"),
+        ("development-model.html", "Development Model"),
+        ("impact.html", "Impact"),
         ("corporate-profile.html", "Corporate Profile"),
-        ("goals.html", "Our Goals"),
     ]),
     ("Our Work", [
-        ("programs.html", "Programs"),
-        ("addition.html", "Program Overview"),
+        ("education.html", "Education"),
+        ("culture.html", "Culture &amp; Heritage"),
         ("identity-project.html", "Identity Project"),
-        ("culture.html", "Our Culture"),
-        ("stories.html", "Stories"),
-        ("impact.html", "Impact"),
+        ("community.html", "Community Transformation"),
+        ("innovation.html", "Innovation &amp; Enterprise"),
+        ("programs.html", "Programs &amp; Projects"),
     ]),
-    ("Take Part", [
-        ("support.html", "Donate"),
+    ("Engage", [
+        ("partnerships.html", "Partnerships"),
+        ("news.html", "News &amp; Events"),
         ("get-involved.html", "Get Involved"),
+        ("support.html", "Donate"),
         ("contact.html", "Contact"),
     ]),
 ]
@@ -192,7 +187,7 @@ def header(page):
     </div>
     <nav class="drawer-body" aria-label="All pages">{groups}</nav>
     <div class="drawer-foot">
-      <a href="support.html" class="btn btn-gold">{icon("heart")}Donate to Liberia&rsquo;s future</a>
+      <a href="support.html" class="btn btn-gold">{icon("heart")}Support the foundation</a>
       <div class="drawer-contact">
         <a href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a>
         <a href="tel:{PHONE_TEL}">{icon("phone")}{PHONE_DISPLAY}</a>
@@ -207,8 +202,8 @@ def footer():
     <div class="container">
       <div class="footer-news">
         <div>
-          <h2>Stories of transformation, <em>straight to your inbox.</em></h2>
-          <p>Programme news, cultural updates and ways to support Liberia&rsquo;s youth. No spam, ever.</p>
+          <h2>News from the journey, <em>straight to your inbox.</em></h2>
+          <p>Program updates, project milestones, events and ways to take part. No spam, ever.</p>
         </div>
         <form class="newsletter-form" action="https://formsubmit.co/tolbertinnovationhub@gmail.com" method="POST" data-subject="Newsletter sign-up"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="news-form">
@@ -222,30 +217,30 @@ def footer():
       <div class="footer-main">
         <div class="footer-about">
           {brand()}
-          <p>Born from Liberian soil and raised on African wisdom, we believe every young Liberian carries the destiny of a nation inside them.</p>
-          <p class="footer-motto">Crafting Leaders. Celebrating Culture. Creating Transformation.</p>
+          <p>A faith-inspired development institution building self-reliant, wholesome functioning communities across Liberia.</p>
+          <p class="footer-motto">Leading communities from wilderness to promise, function and wholesomeness.</p>
         </div>
         <div class="footer-col">
-          <h3>Explore</h3>
+          <h3>Our Work</h3>
           <ul>
             <li><a href="about.html">About Us</a></li>
             <li><a href="team.html">Our Team</a></li>
-            <li><a href="corporate-profile.html">Corporate Profile</a></li>
-            <li><a href="programs.html">Programs</a></li>
-            <li><a href="addition.html">Program Overview</a></li>
-            <li><a href="identity-project.html">Identity Project</a></li>
-            <li><a href="culture.html">Our Culture</a></li>
-            <li><a href="stories.html">Stories</a></li>
+            <li><a href="development-model.html">Development Model</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="culture.html">Culture &amp; Heritage</a></li>
+            <li><a href="community.html">Community Transformation</a></li>
+            <li><a href="innovation.html">Innovation &amp; Enterprise</a></li>
+            <li><a href="programs.html">Programs &amp; Projects</a></li>
             <li><a href="impact.html">Impact</a></li>
-            <li><a href="goals.html">Our Goals</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Take Part</h3>
+          <h3>Engage</h3>
           <ul>
+            <li><a href="partnerships.html">Partnerships</a></li>
+            <li><a href="news.html">News &amp; Events</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
             <li><a href="support.html">Donate</a></li>
-            <li><a href="get-involved.html">Volunteer</a></li>
-            <li><a href="about.html#partners">Partner With Us</a></li>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>

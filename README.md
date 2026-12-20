@@ -20,7 +20,12 @@ The site showcases:
 
 ```
 ├── index.html               # Homepage
-├── *.html                   # Inner pages (about, programs, culture, stories, impact, support, contact, …)
+├── about.html, team.html, development-model.html, impact.html     # The Foundation
+├── education.html, culture.html, identity-project.html,
+│   community.html, innovation.html, programs.html                # Our Work
+├── partnerships.html, news.html, get-involved.html,
+│   support.html, contact.html                                    # Engage
+├── goals.html, challenge.html, addition.html, get-in-touch.html  # Redirects to the new pages
 ├── styles.css               # Original component styles used by the inner pages
 ├── theme.css                # 2026 design system: tokens, header, drawer, footer, page headers, homepage
 ├── script.js                # Drawer, reveal-on-scroll, counters, proverb carousel, forms
