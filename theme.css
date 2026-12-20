@@ -877,3 +877,5 @@ main p + p { margin-top: .9em; }
 .support-header { background: linear-gradient(100deg, rgba(10, 31, 68, .95) 0%, rgba(10, 31, 68, .78) 55%, rgba(158, 16, 40, .55) 100%), url('https://i.ibb.co/RGv3gCBx/e901e45c2b6d14c3191ba06bc2f2328c.jpg') center/cover no-repeat !important; }
 .contact-header { background: linear-gradient(100deg, rgba(10, 31, 68, .95) 0%, rgba(10, 31, 68, .78) 55%, rgba(158, 16, 40, .55) 100%), url('https://i.ibb.co/SDT1cs0Y/Uagadou-aes.jpg') center/cover no-repeat !important; }
 .page-header.programs-header { background: linear-gradient(100deg, rgba(10, 31, 68, .95) 0%, rgba(10, 31, 68, .78) 55%, rgba(158, 16, 40, .55) 100%), url('https://i.ibb.co/SDT1cs0Y/Uagadou-aes.jpg') center/cover no-repeat !important; }
+.h-about-media .frame-emblem { aspect-ratio: 1; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg); padding: 6%; }
+.h-about-media .frame-emblem img { object-fit: contain; }
