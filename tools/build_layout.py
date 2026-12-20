@@ -18,13 +18,13 @@ PAGES = [
     "index.html", "about.html", "addition.html", "challenge.html", "contact.html",
     "corporate-profile.html", "culture.html", "get-in-touch.html", "get-involved.html",
     "goals.html", "identity-project.html", "impact.html", "programs.html",
-    "stories.html", "support-donate.html", "support.html",
+    "stories.html", "support-donate.html", "support.html", "team.html",
 ]
 
 # Page -> which nav item is "current"
 ACTIVE = {
     "index.html": "index.html",
-    "about.html": "about.html", "team.html": "about.html",
+    "about.html": "about.html", "team.html": "team.html",
     "corporate-profile.html": "corporate-profile.html",
     "goals.html": "goals.html",
     "programs.html": "programs.html", "addition.html": "addition.html",
@@ -51,6 +51,7 @@ DRAWER = [
     ("The Foundation", [
         ("index.html", "Home"),
         ("about.html", "About Us"),
+        ("team.html", "Our Team"),
         ("corporate-profile.html", "Corporate Profile"),
         ("goals.html", "Our Goals"),
     ]),
@@ -228,6 +229,7 @@ def footer():
           <h3>Explore</h3>
           <ul>
             <li><a href="about.html">About Us</a></li>
+            <li><a href="team.html">Our Team</a></li>
             <li><a href="corporate-profile.html">Corporate Profile</a></li>
             <li><a href="programs.html">Programs</a></li>
             <li><a href="addition.html">Program Overview</a></li>
