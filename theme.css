@@ -135,7 +135,7 @@ img[alt] { color: transparent; font-size: 0; }
 /* --------------------------------------------------------------------------
    Icons
    -------------------------------------------------------------------------- */
-.icon {
+svg.icon {
   width: 1.25em; height: 1.25em; flex-shrink: 0;
   stroke: currentColor; fill: none; stroke-width: 1.75;
   stroke-linecap: round; stroke-linejoin: round;
@@ -879,3 +879,25 @@ main p + p { margin-top: .9em; }
 .page-header.programs-header { background: linear-gradient(100deg, rgba(10, 31, 68, .95) 0%, rgba(10, 31, 68, .78) 55%, rgba(158, 16, 40, .55) 100%), url('https://i.ibb.co/SDT1cs0Y/Uagadou-aes.jpg') center/cover no-repeat !important; }
 .h-about-media .frame-emblem { aspect-ratio: 1; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg); padding: 6%; }
 .h-about-media .frame-emblem img { object-fit: contain; }
+
+/* Line icons that replaced emoji on inner pages: sized by their box */
+:is(.challenge-icon, .program-icon, .cc-icon, .contact-icon, .pillar-icon, .prog-pillar-icon,
+    .ti-icon, .method-icon, .reason-icon, .way-icon) > svg.icon,
+.intro-value .icon > svg.icon {
+  width: 1em; height: 1em; stroke-width: 1.6; color: var(--red-600);
+}
+:is(.challenge-icon, .program-icon, .cc-icon, .contact-icon, .pillar-icon, .prog-pillar-icon,
+    .ti-icon, .method-icon, .reason-icon, .way-icon) { line-height: 1; }
+div[style*="font-size:3rem"] > svg.icon { width: 1em; height: 1em; stroke-width: 1.4; color: var(--gold-600); }
+/* boxes that never had a size: give their icons presence */
+.challenge-icon, .contact-icon, .way-icon { font-size: 1.9rem; margin-bottom: .6rem; display: block; }
+/* icons on dark or coloured backgrounds */
+.cc-icon > svg.icon, .ti-icon > svg.icon, .on-dark :is(.challenge-icon, .program-icon) > svg.icon { color: var(--gold-500); }
+.prog-pillar-icon > svg.icon { color: #fff; }
+.reason-icon > svg.icon { color: var(--navy-900); width: .9em; height: .9em; }
+/* contact page: let grid columns shrink on phones */
+.contact-form-wrapper > *, .form-container .form-row > * { min-width: 0; }
+@media (max-width: 600px) {
+  .contact-form-wrapper { gap: 2rem; }
+  .form-container .form-row { grid-template-columns: 1fr; }
+}
