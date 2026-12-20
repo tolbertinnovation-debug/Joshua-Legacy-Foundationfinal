@@ -19,7 +19,7 @@ PAGES = [
     "education.html", "culture.html", "identity-project.html", "community.html",
     "innovation.html", "programs.html", "partnerships.html", "news.html",
     "get-involved.html", "support.html", "support-donate.html", "contact.html",
-    "corporate-profile.html", "stories.html",
+    "corporate-profile.html", "stories.html", "404.html",
 ]
 
 # Page -> which nav item is "current"
@@ -165,6 +165,7 @@ def header(page):
         groups += f'<div class="drawer-group"><h2>{title}</h2><ul>{items}</ul></div>'
 
     return f'''<a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <header class="site-header" id="navbar">
     <div class="container header-inner">
       {brand()}
@@ -259,16 +260,47 @@ def footer():
         <p>Rooted in Culture. Rising in Excellence. &middot; Powered by Tolbert Innovation Hub</p>
       </div>
     </div>
-  </footer>'''
+  </footer>
+  <a href="#main" class="to-top" aria-label="Back to top">{icon("arrow-right")}</a>'''
 
 
 HEAD = '''<meta name="theme-color" content="#0A1F44">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A1F44'/%3E%3Cpath fill='%23fff' d='M16 6.5l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://i.ibb.co">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme.css">'''
+
+
+SITE = "https://joshualegacyfoundation.org/"
+SHARE_IMAGE = "https://i.ibb.co/svyTxdRd/IMG-20260412-WA0057.jpg"
+
+
+def _attr(text):
+    return text.replace('"', "&quot;")
+
+
+def social_meta(page, html):
+    """Open Graph / Twitter tags built from the page's own title and description."""
+    title = re.search(r"<title>(.*?)</title>", html, re.S)
+    desc = re.search(r'<meta name="description"\s+content="([^"]*)"', html)
+    title = title.group(1).strip() if title else "Joshua Legacy Foundation"
+    desc = desc.group(1).strip() if desc else ""
+    url = SITE if page == "index.html" else SITE + page
+    tags = [
+        f'<meta property="og:site_name" content="Joshua Legacy Foundation">',
+        f'<meta property="og:type" content="website">',
+        f'<meta property="og:title" content="{_attr(title)}">',
+        f'<meta property="og:description" content="{_attr(desc)}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{SHARE_IMAGE}">',
+        f'<meta name="twitter:card" content="summary_large_image">',
+    ]
+    if 'rel="canonical"' not in html.split("<!-- layout:meta -->")[0] + html.split("<!-- /layout:meta -->")[-1]:
+        tags.insert(0, f'<link rel="canonical" href="{url}">')
+    return "\n  ".join(tags)
 
 
 def region(name, body):
@@ -293,6 +325,12 @@ def process(page):
     else:
         html = re.sub(r'\s*<link rel="stylesheet" href="styles\.css">', "", html, count=1)
         html = html.replace("</title>", "</title>\n  " + region("head", HEAD), 1)
+
+    # ---- social sharing tags (pages that don't hand-write their own) -------
+    if "<!-- layout:meta -->" in html:
+        html = replace_region(html, "meta", social_meta(page, html))
+    elif 'property="og:title"' not in html and page != "404.html":
+        html = html.replace("<!-- /layout:head -->", "<!-- /layout:head -->\n  " + region("meta", social_meta(page, html)), 1)
 
     # ---- header + drawer ---------------------------------------------------
     if "<!-- layout:header -->" in html:

@@ -1126,3 +1126,108 @@ a.p-card:hover .ico { background: var(--navy-900); color: #fff; }
 .reason-icon { flex: none; }
 .h-hero h1 { -webkit-hyphens: manual; hyphens: manual; }
 @media (max-width: 420px) { .h-hero h1 { font-size: 2.3rem; } }
+
+/* ==========================================================================
+   PREMIUM LAYER — photography, texture, motion and finishing details
+   ========================================================================== */
+
+/* Photo-backed page headers ------------------------------------------------- */
+.page-header.has-photo {
+  background:
+    linear-gradient(100deg, rgba(6, 21, 48, .96) 0%, rgba(10, 31, 68, .86) 45%, rgba(10, 31, 68, .55) 75%, rgba(158, 16, 40, .45) 100%),
+    var(--ph) var(--ph-pos, center) / cover no-repeat !important;
+  min-height: clamp(380px, 52vh, 560px);
+  display: flex; align-items: flex-end;
+}
+.page-header.has-photo > .container { width: 100%; }
+.page-header.has-photo::before { opacity: .55; }
+.page-header h1 { text-wrap: balance; }
+.page-header p { text-wrap: pretty; }
+
+/* Header content glides in on load */
+@media (prefers-reduced-motion: no-preference) {
+  .page-header .breadcrumb, .page-header h1, .page-header p,
+  .h-hero-copy > *, .h-hero-visual .h-photo, .h-hero-visual .h-badge, .h-hero .h-stats {
+    animation: rise .9s var(--ease) both;
+  }
+  .page-header h1, .h-hero-copy > :nth-child(2) { animation-delay: .08s; }
+  .page-header p, .h-hero-copy > :nth-child(3) { animation-delay: .16s; }
+  .h-hero-copy > :nth-child(4) { animation-delay: .24s; }
+  .h-hero-copy > :nth-child(5) { animation-delay: .32s; }
+  .h-hero-copy > :nth-child(6) { animation-delay: .4s; }
+  .h-hero-visual .h-photo-a { animation-delay: .15s; }
+  .h-hero-visual .h-photo-b { animation-delay: .3s; }
+  .h-hero-visual .h-photo-c { animation-delay: .45s; }
+  .h-hero-visual .h-badge { animation-delay: .65s; }
+  .h-hero .h-stats { animation-delay: .5s; }
+  .h-photo img { transition: transform 1.6s var(--ease); }
+  .h-hero-visual:hover .h-photo img { transform: scale(1.04); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* Hero third image sits above its fallback colour */
+.h-photo-c { background: var(--navy-800); }
+.h-photo-c img { position: relative; }
+
+/* Film grain on dark surfaces for depth ------------------------------------- */
+.on-dark, .h-hero, .page-header, .h-join-card, .site-footer, .p-feature, .p-statement.dark { position: relative; isolation: isolate; }
+.on-dark::after, .h-hero::after, .site-footer::after, .p-feature::after, .p-statement.dark::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.p-feature, .p-statement.dark { overflow: hidden; }
+
+/* Cards: a lift, a warmer shadow and a gold edge on hover --------------------- */
+.p-card { transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease); }
+a.p-card:hover, .p-card:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -24px rgba(10, 31, 68, .35); border-color: var(--gold-300); }
+a.p-card:hover .ico { background: var(--navy-900); color: var(--gold-300); }
+.p-card .more svg.icon, .h-story .more svg.icon { transition: transform .3s var(--ease); }
+a.p-card:hover .more svg.icon, .h-story:hover .more svg.icon { transform: translateX(4px); }
+.h-story .media { overflow: hidden; }
+.h-story .media img { transition: transform 1.2s var(--ease); }
+.h-story:hover .media img { transform: scale(1.06); }
+.h-member .portrait img { transition: transform 1.2s var(--ease), filter .6s; filter: saturate(.92); }
+.h-member:hover .portrait img { transform: scale(1.04); filter: none; }
+
+/* Buttons: a soft sheen sweep */
+.btn-primary, .btn-gold { position: relative; overflow: hidden; }
+.btn-primary::after, .btn-gold::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent);
+  transform: skewX(-20deg); transition: left .7s var(--ease);
+}
+.btn-primary:hover::after, .btn-gold:hover::after { left: 120%; }
+
+/* Editorial details ---------------------------------------------------------- */
+::selection { background: var(--gold-300); color: var(--navy-950); }
+:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 3px; border-radius: 6px; }
+.section-title { text-wrap: balance; }
+.section-desc, .p-prose p { text-wrap: pretty; }
+.p-prose a, .section-desc a { color: var(--red-600); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+html { scroll-padding-top: calc(var(--header-h, 72px) + 64px); }
+img { image-rendering: auto; }
+
+/* Scroll progress ------------------------------------------------------------ */
+.scroll-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 1001; pointer-events: none; }
+.scroll-progress span {
+  display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--progress, 0));
+  background: linear-gradient(90deg, var(--red-600), var(--gold-500));
+}
+
+/* Back to top ---------------------------------------------------------------- */
+.to-top {
+  position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); z-index: 900;
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--navy-900); color: #fff; box-shadow: 0 16px 32px -12px rgba(6, 21, 48, .55);
+  border: 1px solid rgba(255, 255, 255, .14);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity .35s var(--ease), transform .35s var(--ease), visibility .35s, background-color .25s;
+}
+.to-top svg.icon { width: 20px; height: 20px; transform: rotate(-90deg); }
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--red-600); }
+/* Longer institutional headline: a calmer size keeps the photos beside it */
+.h-hero h1 { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.4rem); }
+.h-hero-visual { min-height: 600px; }
+@media (max-width: 560px) { .h-hero .h-pillars-line li::after { display: none; } }

@@ -292,6 +292,33 @@
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     /* ---------------------------------------------------------------
+       Reading progress bar + back-to-top button
+       --------------------------------------------------------------- */
+    var bar = document.querySelector('.scroll-progress span');
+    var toTop = document.querySelector('.to-top');
+    var ticking = false;
+    var updateScroll = function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var y = window.scrollY;
+      if (bar) bar.style.setProperty('--progress', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      if (toTop) toTop.classList.toggle('is-visible', y > window.innerHeight * 0.9);
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateScroll); }
+    }, { passive: true });
+    updateScroll();
+    if (toTop) {
+      toTop.addEventListener('click', function (e) {
+        e.preventDefault();
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        var main = document.getElementById('main');
+        if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+      });
+    }
+
+    /* ---------------------------------------------------------------
        In-page section nav: highlight the section in view
        --------------------------------------------------------------- */
     var subnav = document.querySelector('.p-subnav');
