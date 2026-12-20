@@ -15,56 +15,52 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 PAGES = [
-    "index.html", "about.html", "addition.html", "challenge.html", "contact.html",
-    "corporate-profile.html", "culture.html", "get-in-touch.html", "get-involved.html",
-    "goals.html", "identity-project.html", "impact.html", "programs.html",
-    "stories.html", "support-donate.html", "support.html",
+    "index.html", "about.html", "team.html", "development-model.html", "impact.html",
+    "education.html", "culture.html", "identity-project.html", "community.html",
+    "innovation.html", "programs.html", "partnerships.html", "news.html",
+    "get-involved.html", "support.html", "support-donate.html", "contact.html",
+    "corporate-profile.html", "stories.html", "404.html",
 ]
 
 # Page -> which nav item is "current"
-ACTIVE = {
-    "index.html": "index.html",
-    "about.html": "about.html", "team.html": "about.html",
-    "corporate-profile.html": "corporate-profile.html",
-    "goals.html": "goals.html",
-    "programs.html": "programs.html", "addition.html": "addition.html",
-    "challenge.html": "programs.html",
-    "identity-project.html": "identity-project.html",
-    "culture.html": "culture.html",
-    "stories.html": "stories.html",
-    "impact.html": "impact.html",
-    "support.html": "support.html", "support-donate.html": "support.html",
-    "get-involved.html": "get-involved.html",
-    "contact.html": "contact.html", "get-in-touch.html": "contact.html",
-}
+ACTIVE = {p: p for p in PAGES}
+ACTIVE.update({
+    "support-donate.html": "support.html",
+    "stories.html": "news.html",
+    "corporate-profile.html": "about.html",
+})
 
 PRIMARY = [
     ("about.html", "About"),
-    ("programs.html", "Programs"),
+    ("development-model.html", "Our Model"),
+    ("education.html", "Education"),
     ("culture.html", "Culture"),
-    ("stories.html", "Stories"),
-    ("impact.html", "Impact"),
-    ("get-involved.html", "Get Involved"),
+    ("community.html", "Communities"),
+    ("programs.html", "Programs"),
 ]
 
 DRAWER = [
     ("The Foundation", [
         ("index.html", "Home"),
         ("about.html", "About Us"),
+        ("team.html", "Our Team"),
+        ("development-model.html", "Development Model"),
+        ("impact.html", "Impact"),
         ("corporate-profile.html", "Corporate Profile"),
-        ("goals.html", "Our Goals"),
     ]),
     ("Our Work", [
-        ("programs.html", "Programs"),
-        ("addition.html", "Program Overview"),
+        ("education.html", "Education"),
+        ("culture.html", "Culture &amp; Heritage"),
         ("identity-project.html", "Identity Project"),
-        ("culture.html", "Our Culture"),
-        ("stories.html", "Stories"),
-        ("impact.html", "Impact"),
+        ("community.html", "Community Transformation"),
+        ("innovation.html", "Innovation &amp; Enterprise"),
+        ("programs.html", "Programs &amp; Projects"),
     ]),
-    ("Take Part", [
-        ("support.html", "Donate"),
+    ("Engage", [
+        ("partnerships.html", "Partnerships"),
+        ("news.html", "News &amp; Events"),
         ("get-involved.html", "Get Involved"),
+        ("support.html", "Donate"),
         ("contact.html", "Contact"),
     ]),
 ]
@@ -169,6 +165,7 @@ def header(page):
         groups += f'<div class="drawer-group"><h2>{title}</h2><ul>{items}</ul></div>'
 
     return f'''<a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <header class="site-header" id="navbar">
     <div class="container header-inner">
       {brand()}
@@ -191,7 +188,7 @@ def header(page):
     </div>
     <nav class="drawer-body" aria-label="All pages">{groups}</nav>
     <div class="drawer-foot">
-      <a href="support.html" class="btn btn-gold">{icon("heart")}Donate to Liberia&rsquo;s future</a>
+      <a href="support.html" class="btn btn-gold">{icon("heart")}Support the foundation</a>
       <div class="drawer-contact">
         <a href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a>
         <a href="tel:{PHONE_TEL}">{icon("phone")}{PHONE_DISPLAY}</a>
@@ -206,8 +203,8 @@ def footer():
     <div class="container">
       <div class="footer-news">
         <div>
-          <h2>Stories of transformation, <em>straight to your inbox.</em></h2>
-          <p>Programme news, cultural updates and ways to support Liberia&rsquo;s youth. No spam, ever.</p>
+          <h2>News from the journey, <em>straight to your inbox.</em></h2>
+          <p>Program updates, project milestones, events and ways to take part. No spam, ever.</p>
         </div>
         <form class="newsletter-form" action="https://formsubmit.co/tolbertinnovationhub@gmail.com" method="POST" data-subject="Newsletter sign-up"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="news-form">
@@ -221,29 +218,30 @@ def footer():
       <div class="footer-main">
         <div class="footer-about">
           {brand()}
-          <p>Born from Liberian soil and raised on African wisdom, we believe every young Liberian carries the destiny of a nation inside them.</p>
-          <p class="footer-motto">Crafting Leaders. Celebrating Culture. Creating Transformation.</p>
+          <p>A faith-inspired development institution building self-reliant, wholesome functioning communities across Liberia.</p>
+          <p class="footer-motto">Leading communities from wilderness to promise, function and wholesomeness.</p>
         </div>
         <div class="footer-col">
-          <h3>Explore</h3>
+          <h3>Our Work</h3>
           <ul>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="corporate-profile.html">Corporate Profile</a></li>
-            <li><a href="programs.html">Programs</a></li>
-            <li><a href="addition.html">Program Overview</a></li>
-            <li><a href="identity-project.html">Identity Project</a></li>
-            <li><a href="culture.html">Our Culture</a></li>
-            <li><a href="stories.html">Stories</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="development-model.html">Development Model</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="culture.html">Culture &amp; Heritage</a></li>
+            <li><a href="community.html">Community Transformation</a></li>
+            <li><a href="innovation.html">Innovation &amp; Enterprise</a></li>
+            <li><a href="programs.html">Programs &amp; Projects</a></li>
             <li><a href="impact.html">Impact</a></li>
-            <li><a href="goals.html">Our Goals</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Take Part</h3>
+          <h3>Engage</h3>
           <ul>
+            <li><a href="partnerships.html">Partnerships</a></li>
+            <li><a href="news.html">News &amp; Events</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
             <li><a href="support.html">Donate</a></li>
-            <li><a href="get-involved.html">Volunteer</a></li>
-            <li><a href="about.html#partners">Partner With Us</a></li>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
@@ -262,16 +260,47 @@ def footer():
         <p>Rooted in Culture. Rising in Excellence. &middot; Powered by Tolbert Innovation Hub</p>
       </div>
     </div>
-  </footer>'''
+  </footer>
+  <a href="#main" class="to-top" aria-label="Back to top">{icon("arrow-right")}</a>'''
 
 
 HEAD = '''<meta name="theme-color" content="#0A1F44">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A1F44'/%3E%3Cpath fill='%23fff' d='M16 6.5l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://i.ibb.co">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme.css">'''
+
+
+SITE = "https://joshualegacyfoundation.org/"
+SHARE_IMAGE = "https://i.ibb.co/svyTxdRd/IMG-20260412-WA0057.jpg"
+
+
+def _attr(text):
+    return text.replace('"', "&quot;")
+
+
+def social_meta(page, html):
+    """Open Graph / Twitter tags built from the page's own title and description."""
+    title = re.search(r"<title>(.*?)</title>", html, re.S)
+    desc = re.search(r'<meta name="description"\s+content="([^"]*)"', html)
+    title = title.group(1).strip() if title else "Joshua Legacy Foundation"
+    desc = desc.group(1).strip() if desc else ""
+    url = SITE if page == "index.html" else SITE + page
+    tags = [
+        f'<meta property="og:site_name" content="Joshua Legacy Foundation">',
+        f'<meta property="og:type" content="website">',
+        f'<meta property="og:title" content="{_attr(title)}">',
+        f'<meta property="og:description" content="{_attr(desc)}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{SHARE_IMAGE}">',
+        f'<meta name="twitter:card" content="summary_large_image">',
+    ]
+    if 'rel="canonical"' not in html.split("<!-- layout:meta -->")[0] + html.split("<!-- /layout:meta -->")[-1]:
+        tags.insert(0, f'<link rel="canonical" href="{url}">')
+    return "\n  ".join(tags)
 
 
 def region(name, body):
@@ -296,6 +325,12 @@ def process(page):
     else:
         html = re.sub(r'\s*<link rel="stylesheet" href="styles\.css">', "", html, count=1)
         html = html.replace("</title>", "</title>\n  " + region("head", HEAD), 1)
+
+    # ---- social sharing tags (pages that don't hand-write their own) -------
+    if "<!-- layout:meta -->" in html:
+        html = replace_region(html, "meta", social_meta(page, html))
+    elif 'property="og:title"' not in html and page != "404.html":
+        html = html.replace("<!-- /layout:head -->", "<!-- /layout:head -->\n  " + region("meta", social_meta(page, html)), 1)
 
     # ---- header + drawer ---------------------------------------------------
     if "<!-- layout:header -->" in html:

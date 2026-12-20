@@ -4,210 +4,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Programs — STEMACH & Cultural Heritage — Joshua Legacy Foundation</title>
+  <title>Programs & Projects — Joshua Legacy Foundation</title>
   <!-- layout:head -->
   <meta name="theme-color" content="#0A1F44">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A1F44'/%3E%3Cpath fill='%23fff' d='M16 6.5l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://i.ibb.co">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme.css">
   <!-- /layout:head -->
-  <meta name="description"
-    content="Discover TJLF's transformative STEMACH programs — Science, Technology, Engineering, Mathematics, Arts, Culture & Heritage — rooted in Liberian tradition and built for the 21st century.">
-  <style>
-    .stemach-hero {
-      background: linear-gradient(160deg, var(--blue) 0%, var(--red-dark) 100%);
-      padding: 4rem 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .stemach-letters {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-    }
-
-    .stemach-letter {
-      background: rgba(255, 255, 255, .1);
-      border: 2px solid rgba(255, 255, 255, .2);
-      border-radius: var(--radius);
-      padding: 1rem 1.2rem;
-      text-align: center;
-      min-width: 80px;
-      transition: var(--transition);
-      cursor: default;
-    }
-
-    .stemach-letter:hover {
-      background: var(--gold);
-      border-color: var(--gold);
-      transform: translateY(-4px);
-    }
-
-    .stemach-letter .big-letter {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.4rem;
-      font-weight: 900;
-      color: var(--gold-light);
-      display: block;
-      line-height: 1;
-    }
-
-    .stemach-letter:hover .big-letter {
-      color: var(--dark);
-    }
-
-    .stemach-letter .letter-word {
-      font-size: 0.65rem;
-      color: rgba(255, 255, 255, .7);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      display: block;
-      margin-top: 0.3rem;
-    }
-
-    .stemach-letter:hover .letter-word {
-      color: var(--dark);
-    }
-
-    .prog-pillar-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-
-    .prog-pillar {
-      background: #fff;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
-      transition: var(--transition);
-    }
-
-    .prog-pillar:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--gold);
-    }
-
-    .prog-pillar-header {
-      background: linear-gradient(135deg, var(--blue), var(--blue-light));
-      padding: 1.8rem;
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-    }
-
-    .prog-pillar-icon {
-      width: 60px;
-      height: 60px;
-      background: rgba(255, 255, 255, .15);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      flex-shrink: 0;
-    }
-
-    .prog-pillar-header h3 {
-      color: #fff;
-      font-size: 1.15rem;
-    }
-
-    .prog-pillar-header p {
-      color: rgba(255, 255, 255, .75);
-      font-size: 0.82rem;
-    }
-
-    .prog-pillar-body {
-      padding: 1.8rem;
-    }
-
-    .prog-pillar-body p {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 1rem;
-    }
-
-    .prog-outcomes {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .prog-outcomes li {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      padding-left: 18px;
-      position: relative;
-    }
-
-    .prog-outcomes li::before {
-      content: '✦';
-      position: absolute;
-      left: 0;
-      color: var(--gold);
-      font-size: 0.65rem;
-      top: 5px;
-    }
-
-    .program-model {
-      background: var(--bg-cream);
-      border-radius: var(--radius-lg);
-      padding: 3rem;
-      margin-top: 4rem;
-    }
-
-    .model-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .model-step {
-      text-align: center;
-      padding: 1.5rem;
-    }
-
-    .step-num {
-      width: 50px;
-      height: 50px;
-      background: var(--red);
-      color: #fff;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 1.3rem;
-      font-family: 'Playfair Display', serif;
-      margin: 0 auto 1rem;
-    }
-
-    .model-step h4 {
-      color: var(--blue);
-      font-size: 0.95rem;
-      margin-bottom: 0.4rem;
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
-    }
-
-    .model-step p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-  </style>
+  <!-- layout:meta -->
+  <meta property="og:site_name" content="Joshua Legacy Foundation">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Programs & Projects — Joshua Legacy Foundation">
+  <meta property="og:description" content="The Joshua Legacy Foundation&#x27;s portfolio of 13 programs and projects across its five development pillars.">
+  <meta property="og:url" content="https://joshualegacyfoundation.org/programs.html">
+  <meta property="og:image" content="https://i.ibb.co/svyTxdRd/IMG-20260412-WA0057.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /layout:meta -->
+  <meta name="description" content="The Joshua Legacy Foundation&#x27;s portfolio of 13 programs and projects across its five development pillars.">
+  <link rel="canonical" href="https://joshualegacyfoundation.org/programs.html">
 </head>
 
 <body>
@@ -217,11 +35,12 @@
 
   <!-- layout:header -->
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <header class="site-header" id="navbar">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Joshua Legacy Foundation, home"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7L12 2.2Z"/></svg></span><span class="brand-text"><span class="brand-name">Joshua Legacy Foundation</span><span class="brand-sub">Liberia &middot; Est. 2020</span></span></a>
       <nav class="primary-nav" aria-label="Primary">
-        <ul><li><a href="about.html">About</a></li><li><a href="programs.html" aria-current="page">Programs</a></li><li><a href="culture.html">Culture</a></li><li><a href="stories.html">Stories</a></li><li><a href="impact.html">Impact</a></li><li><a href="get-involved.html">Get Involved</a></li></ul>
+        <ul><li><a href="about.html">About</a></li><li><a href="development-model.html">Our Model</a></li><li><a href="education.html">Education</a></li><li><a href="culture.html">Culture</a></li><li><a href="community.html">Communities</a></li><li><a href="programs.html" aria-current="page">Programs</a></li></ul>
       </nav>
       <div class="header-actions">
         <a href="support.html" class="btn btn-primary btn-sm btn-donate"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Donate</a>
@@ -237,9 +56,9 @@
       <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7L12 2.2Z"/></svg></span><span class="brand-text"><span class="brand-name">Joshua Legacy Foundation</span><span class="brand-sub">Liberia &middot; Est. 2020</span></span></div>
       <button class="drawer-close-btn" id="drawerCloseBtn" type="button" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <nav class="drawer-body" aria-label="All pages"><div class="drawer-group"><h2>The Foundation</h2><ul><li><a href="index.html">Home<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="about.html">About Us<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="corporate-profile.html">Corporate Profile<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="goals.html">Our Goals<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li></ul></div><div class="drawer-group"><h2>Our Work</h2><ul><li><a href="programs.html" aria-current="page">Programs<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="addition.html">Program Overview<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="identity-project.html">Identity Project<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="culture.html">Our Culture<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="stories.html">Stories<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="impact.html">Impact<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li></ul></div><div class="drawer-group"><h2>Take Part</h2><ul><li><a href="support.html">Donate<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="get-involved.html">Get Involved<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="contact.html">Contact<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li></ul></div></nav>
+    <nav class="drawer-body" aria-label="All pages"><div class="drawer-group"><h2>The Foundation</h2><ul><li><a href="index.html">Home<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="about.html">About Us<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="team.html">Our Team<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="development-model.html">Development Model<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="impact.html">Impact<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="corporate-profile.html">Corporate Profile<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li></ul></div><div class="drawer-group"><h2>Our Work</h2><ul><li><a href="education.html">Education<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="culture.html">Culture &amp; Heritage<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="identity-project.html">Identity Project<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="community.html">Community Transformation<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="innovation.html">Innovation &amp; Enterprise<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="programs.html" aria-current="page">Programs &amp; Projects<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li></ul></div><div class="drawer-group"><h2>Engage</h2><ul><li><a href="partnerships.html">Partnerships<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="news.html">News &amp; Events<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="get-involved.html">Get Involved<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="support.html">Donate<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li><li><a href="contact.html">Contact<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li></ul></div></nav>
     <div class="drawer-foot">
-      <a href="support.html" class="btn btn-gold"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Donate to Liberia&rsquo;s future</a>
+      <a href="support.html" class="btn btn-gold"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Support the foundation</a>
       <div class="drawer-contact">
         <a href="mailto:info@joshualegacyfoundation.org"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>info@joshualegacyfoundation.org</a>
         <a href="tel:+231772257667"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+231 772 257 667</a>
@@ -248,420 +67,11 @@
     </div>
   </div>
   <!-- /layout:header -->
+
   <main id="main">
+<section class="page-header has-photo" style="--ph:url('https://i.ibb.co/nszr8Rnn/Agbadja-Benin-Togo-A-graceful-dance-from-the-Ewe-people-fluid-movements-and-intricate-footwork.jpg');--ph-pos:center"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>&rsaquo;</span><span>Programs &amp; Projects</span></nav><h1>Programs &amp; projects</h1><p>Our full portfolio, from STEMACH education and scholarships to Smart Growth Communities and the Kendejah Network.</p></div></section>
 
-  <!-- PAGE HEADER -->
-  <section class="page-header programs-header fade-in">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
-        <span>›</span>
-        <span>Our Programs</span>
-      </nav>
-      <h1>Strategic Programmatic Mandate</h1>
-      <p>"Give a young person their culture, and they will find their courage. Give them skills, and they will transform
-        their community." — TJLF Guiding Principle</p>
-    </div>
-  </section>
-
-  <!-- STEMACH HERO -->
-  <section class="stemach-hero fade-in" id="stemach-intro">
-    <div class="container">
-      <div class="text-center" style="margin-bottom:2rem;">
-        <span class="section-label" style="color:var(--gold-light); justify-content:center;">Institutional Blueprint</span>
-        <h2 class="section-title light">The STEMACH Framework</h2>
-        <p class="section-desc light" style="margin:0 auto 2.5rem;">A holistic youth development architecture — combining technical mastery with deep cultural identity. Purpose-built for Liberia, a country that lost its identity. Strategically designed for impact.</p>
-      </div>
-      <div class="stemach-letters">
-        <div class="stemach-letter">
-          <span class="big-letter">S</span>
-          <span class="letter-word">Science</span>
-        </div>
-        <div class="stemach-letter">
-          <span class="big-letter">T</span>
-          <span class="letter-word">Technology</span>
-        </div>
-        <div class="stemach-letter">
-          <span class="big-letter">E</span>
-          <span class="letter-word">Engineering</span>
-        </div>
-        <div class="stemach-letter">
-          <span class="big-letter">M</span>
-          <span class="letter-word">Mathematics</span>
-        </div>
-        <div class="stemach-letter">
-          <span class="big-letter">A</span>
-          <span class="letter-word">Arts</span>
-        </div>
-        <div class="stemach-letter">
-          <span class="big-letter">C</span>
-          <span class="letter-word">Culture</span>
-        </div>
-        <div class="stemach-letter">
-          <span class="big-letter">H</span>
-          <span class="letter-word">Heritage</span>
-        </div>
-      </div>
-      <div class="culture-proverb" style="max-width:700px; margin:0 auto;">
-        <p>"Our ancestors did not separate science from culture, nor mathematics from music. STEMACH restores this wholeness to create the quality future leaders Liberia needs."</p>
-        <span>— Winston A. Tolbert, Executive Director, TJLF</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY STEMACH? -->
-  <section class="about-section fade-in" id="why-stemach">
-    <div class="container">
-      <div class="intro-grid">
-        <div>
-          <span class="section-label">Strategic Rationale</span>
-          <h2 class="section-title">Cultivating the Whole Leader</h2>
-          <p>
-            Conventional education models focus solely on technical proficiency. However, the Joshua Legacy Foundation recognizes that a leader without cultural identity and moral foundation lacks the "inner compass" required for national restoration.
-          </p>
-          <p>
-            The integration of Arts, Culture, and Heritage into the STEM framework transforms the learning process from a simple transfer of skills into a profound character-building experience. Our students are mandated to leave with more than just coding or engineering expertise — they graduate with a clear understanding of their role in Liberia's future.
-          </p>
-          <p>
-            The STEMACH model is purpose-built to ensure that graduates don't just find employment; they create opportunities, preserve tribal traditions, and drive community innovation across the 15 counties.
-          </p>
-          <div class="intro-values" style="margin-top:1.5rem;">
-            <div class="intro-value">
-              <div class="icon"><svg class="icon" aria-hidden="true"><use href="#i-lightbulb"/></svg></div>
-              <div>
-                <h4>Whole-Person Development</h4>
-                <p>Mind, skill, spirit and cultural identity all cultivated together</p>
-              </div>
-            </div>
-            <div class="intro-value">
-              <div class="icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
-              <div>
-                <h4>Culturally Anchored</h4>
-                <p>Every technical lesson is connected to ancestral wisdom and Liberian context</p>
-              </div>
-            </div>
-            <div class="intro-value">
-              <div class="icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></div>
-              <div>
-                <h4>Community Impact</h4>
-                <p>Skills are applied to solve real Liberian challenges, not abstract problems</p>
-              </div>
-            </div>
-            <div class="intro-value">
-              <div class="icon"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></div>
-              <div>
-                <h4>Future Ready</h4>
-                <p>Preparing youth for the 21st-century global economy while remaining rooted in home</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div>
-          <img src="https://i.ibb.co/RGv3gCBx/e901e45c2b6d14c3191ba06bc2f2328c.jpg"
-            alt="Youth in classroom learning — Liberian STEMACH education"
-            style="border-radius:var(--radius-lg); box-shadow:var(--shadow-xl); width:100%; height:500px; object-fit:cover;" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROGRAM PILLARS -->
-  <section class="about-section alt-bg" id="program-pillars">
-    <div class="container">
-      <div class="text-center">
-        <span class="section-label">The Eight Program Pillars</span>
-        <h2 class="section-title">A Complete Architecture<br>for Human Transformation</h2>
-        <p class="section-desc">Each programme pillar is designed to develop a specific dimension of young Liberians —
-          creating leaders who are technically brilliant, culturally proud, spiritually grounded, and socially
-          responsible.</p>
-      </div>
-      <div class="prog-pillar-grid">
-
-        <div class="prog-pillar fade-in" id="prog-science">
-          <div class="prog-pillar-header">
-            <div class="prog-pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></div>
-            <div>
-              <h3>Science & Environment</h3>
-              <p>STEMACH Core · Ages 12–25</p>
-            </div>
-          </div>
-          <div class="prog-pillar-body">
-            <p>Hands-on science education focused on solving Liberian community challenges — clean water, disease
-              prevention, sustainable agriculture, and environmental conservation. We teach young Liberians that science
-              is not foreign — their ancestors were scientists who read stars, predicted rains, and cultivated
-              rainforests sustainably for centuries.</p>
-            <ul class="prog-outcomes">
-              <li>Clean water testing and filtration projects</li>
-              <li>Sustainable agricultural science (soil, seeds, climate)</li>
-              <li>Health science and disease prevention</li>
-              <li>Traditional ecological knowledge integration</li>
-              <li>Community science fair competitions</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="prog-pillar fade-in" id="prog-technology">
-          <div class="prog-pillar-header" style="background:linear-gradient(135deg,var(--red-dark),var(--red));">
-            <div class="prog-pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></div>
-            <div>
-              <h3>Technology & Digital Literacy</h3>
-              <p>STEMACH Core · Ages 10–30</p>
-            </div>
-          </div>
-          <div class="prog-pillar-body">
-            <p>From basic computing to coding, app development, and digital entrepreneurship — we equip Liberian youth
-              with the technology skills for the 21st-century economy. Our technology training is always paired with
-              cultural purpose: youth use technology to archive oral traditions, build Liberian apps, and connect the
-              diaspora to home.</p>
-            <ul class="prog-outcomes">
-              <li>Computer literacy and digital skills for all ages</li>
-              <li>Coding, app and website development</li>
-              <li>Using technology to archive cultural heritage (Vai script, oral history)</li>
-              <li>Digital entrepreneurship and e-commerce</li>
-              <li>Online safety and digital citizenship</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="prog-pillar fade-in" id="prog-engineering">
-          <div class="prog-pillar-header" style="background:linear-gradient(135deg,var(--green),var(--earth));">
-            <div class="prog-pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-build"/></svg></div>
-            <div>
-              <h3>Engineering & Innovation</h3>
-              <p>STEMACH Core · Ages 14–28</p>
-            </div>
-          </div>
-          <div class="prog-pillar-body">
-            <p>African-centred engineering education that trains youth to design, build, and implement solutions for
-              real Liberian infrastructure challenges — solar power, sanitation, water systems, bridges, and community
-              construction. We believe every village should have a local engineer.</p>
-            <ul class="prog-outcomes">
-              <li>Solar energy system design and installation</li>
-              <li>Water pump and sanitation engineering</li>
-              <li>Low-cost community construction methods</li>
-              <li>Innovation challenges with real community applications</li>
-              <li>Mentorship from Liberian engineers in the diaspora</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="prog-pillar fade-in" id="prog-leadership">
-          <div class="prog-pillar-header" style="background:linear-gradient(135deg,var(--gold),var(--earth));">
-            <div class="prog-pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg></div>
-            <div>
-              <h3>Leadership & Civic Education</h3>
-              <p>Core Programme · Ages 14–30</p>
-            </div>
-          </div>
-          <div class="prog-pillar-body">
-            <p>Developing the next generation of Liberian political, community, and business leaders — rooted in the
-              servant leadership tradition of our elders. Youth study both modern governance and the traditional
-              leadership structures of Liberian tribal councils, the Poro society, and elder mediation practices.</p>
-            <ul class="prog-outcomes">
-              <li>Public speaking, debate, and advocacy training</li>
-              <li>Traditional and modern Liberian governance studies</li>
-              <li>Community project leadership practicals</li>
-              <li>Youth parliament and civic engagement</li>
-              <li>Conflict resolution using traditional mediation methods</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="prog-pillar fade-in" id="prog-arts">
-          <div class="prog-pillar-header" style="background:linear-gradient(135deg,var(--brown),var(--clay));">
-            <div class="prog-pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg></div>
-            <div>
-              <h3>Arts, Culture & Heritage</h3>
-              <p>Art, Culture & Heritage · Cultural Core · All Ages</p>
-            </div>
-          </div>
-          <div class="prog-pillar-body">
-            <p>The artistic and cultural heartbeat of STEMACH. Youth learn traditional Liberian music, dance, visual
-              arts, drama, storytelling, textile arts, and heritage preservation alongside modern creative arts. Culture
-              is treated not as entertainment, but as identity, economic opportunity, and national pride.</p>
-            <ul class="prog-outcomes">
-              <li>Traditional Liberian drumming, dance, and music</li>
-              <li>Oral storytelling, griot training, and history preservation</li>
-              <li>Traditional crafts: weaving, pottery, leatherwork, sculpture</li>
-              <li>Theatre, spoken word, and cultural performance</li>
-              <li>Cultural entrepreneurship and heritage tourism</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="prog-pillar fade-in" id="prog-lifecom">
-          <div class="prog-pillar-header" style="background:linear-gradient(135deg,var(--blue),var(--green));">
-            <div class="prog-pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-trending"/></svg></div>
-            <div>
-              <h3>Life Skills & Entrepreneurship</h3>
-              <p>Empowerment Core · Ages 12–35</p>
-            </div>
-          </div>
-          <div class="prog-pillar-body">
-            <p>Over 500 practical life skills — from financial literacy, business planning, and vocational training to
-              communication, emotional intelligence, and conflict resolution. Grounded in Liberian values of community
-              enterprise. Youth are empowered to not just learn skills — they apply them to launch real businesses that serve their
-              communities.</p>
-            <ul class="prog-outcomes">
-              <li>Financial literacy and savings culture (community banking)</li>
-              <li>Business planning, marketing, and enterprise launch</li>
-              <li>Vocational training: tailoring, construction, agriculture, tech repair</li>
-              <li>Emotional intelligence and interpersonal skills</li>
-              <li>Cooperative enterprise development (modern Kuu model)</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="prog-pillar fade-in" id="prog-health">
-          <div class="prog-pillar-header" style="background:linear-gradient(135deg,var(--red),var(--brown));">
-            <div class="prog-pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse"/></svg></div>
-            <div>
-              <h3>Healthcare & Community Wellness</h3>
-              <p>Community Core · All Ages</p>
-            </div>
-          </div>
-          <div class="prog-pillar-body">
-            <p>Preventive healthcare education, maternal health, nutrition, mental health awareness, and community
-              wellness practices — integrating both modern healthcare and Liberian traditional medicine knowledge (where
-              evidence-based). Because a healthy Liberia starts with healthy youth and healthy communities.</p>
-            <ul class="prog-outcomes">
-              <li>Preventive health and basic first aid training</li>
-              <li>Maternal and child health education</li>
-              <li>Nutrition and food security knowledge</li>
-              <li>Mental health awareness and peer support</li>
-              <li>Traditional and modern wellness integration</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="prog-pillar fade-in" id="prog-spiritual">
-          <div class="prog-pillar-header" style="background:linear-gradient(135deg,var(--blue-light),var(--blue));">
-            <div class="prog-pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-sunrise"/></svg></div>
-            <div>
-              <h3>Spiritual & Moral Formation</h3>
-              <p>Foundation Core · All Ages</p>
-            </div>
-          </div>
-          <div class="prog-pillar-body">
-            <p>Character formation rooted in faith, purpose, and a sense of divine calling. Liberia's cultural identity
-              is deeply spiritual — from the prayer practices of Christian and Muslim communities to the sacred wisdom
-              of tribal ceremonial life. We nurture the inner person so that outer skills have a moral engine.</p>
-            <ul class="prog-outcomes">
-              <li>Character education: integrity, courage, compassion, accountability</li>
-              <li>Purpose discovery and personal mission development</li>
-              <li>Interfaith dialogue and mutual respect</li>
-              <li>Scripture study, prayer, and faith-based mentorship</li>
-              <li>Traditional moral philosophy and communal ethics</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- DELIVERY MODEL -->
-  <section class="about-section fade-in" id="delivery-model">
-    <div class="container">
-      <div class="program-model">
-        <div class="text-center">
-          <span class="section-label">Strategic Deployment</span>
-          <h2 class="section-title">The Delivery Blueprint</h2>
-          <p class="section-desc" style="margin:0 auto 0.5rem;">TJLF's mandate is executed through a multi-channel deployment strategy — ensuring that our interventions reach youth across the national landscape.</p>
-        </div>
-        <div class="model-grid">
-          <div class="model-step">
-            <div class="step-num">1</div>
-            <h4>Active Enrollment</h4>
-            <p>Our mobile field teams identify and enroll vulnerable youth across the 15 counties through structured assessment.</p>
-          </div>
-          <div class="model-step">
-            <div class="step-num">2</div>
-            <h4>Enrollment & Assessment</h4>
-            <p>Each youth is assessed holistically — academic needs, cultural background, family context, and personal
-              aspirations.</p>
-          </div>
-          <div class="model-step">
-            <div class="step-num">3</div>
-            <h4>Tailored Programme</h4>
-            <p>Individualised development plans combining relevant STEMACH pillars with cultural identity restoration
-              work.</p>
-          </div>
-          <div class="model-step">
-            <div class="step-num">4</div>
-            <h4>Community Placement</h4>
-            <p>Youth apply their skills locally — solving real community challenges, launching enterprises, and
-              mentoring peers.</p>
-          </div>
-          <div class="model-step">
-            <div class="step-num">5</div>
-            <h4>Long-Term Mentorship</h4>
-            <p>Ongoing relationship with TJLF mentors, alumni networks, and community leaders for sustained growth.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- GEOGRAPHIC COVERAGE -->
-      <div style="margin-top:4rem;">
-        <div class="text-center">
-          <span class="section-label">Where We Work</span>
-          <h2 class="section-title">All 15 Counties. One Mission.</h2>
-          <p class="section-desc" style="margin:0 auto 1.5rem;">TJLF operates across the full length and breadth of
-            Liberia — from the Montserrado capital region to the remotest corners of Maryland, Grand Gedeh, and Lofa.
-          </p>
-        </div>
-        <ul class="coverage-list">
-          <li>Montserrado</li>
-          <li>Bong</li>
-          <li>Nimba</li>
-          <li>Grand Bassa</li>
-          <li>Margibi</li>
-          <li>Lofa</li>
-          <li>Bomi</li>
-          <li>Grand Kru</li>
-          <li>Grand Cape Mount</li>
-          <li>Maryland</li>
-          <li>Gbarpolu</li>
-          <li>Sinoe</li>
-          <li>River Gee</li>
-          <li>Grand Gedeh</li>
-          <li>River Cess</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROVERBS STRIP -->
-  <section class="culture-section" id="program-proverb" style="padding:3rem 0;">
-    <div class="container" style="text-align:center; max-width:800px;">
-      <p
-        style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.6rem; color:#fff; line-height:1.6; margin-bottom:1rem;">
-        "Knowledge is like a garden: if it is not cultivated, it cannot be harvested."
-      </p>
-      <p
-        style="color:var(--gold-light); font-size:0.85rem; text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">
-        — West African Proverb · The Root of Every STEMACH Programme</p>
-    </div>
-  </section>
-
-  <!-- PROGRAMME CTA -->
-  <section class="cta-section" id="programs-cta">
-    <div class="container" style="text-align:center;">
-      <span class="section-label" style="color:var(--gold-light); justify-content:center;">Fund the Future</span>
-      <h2 class="section-title light" style="font-size:2.5rem;">Every Programme Needs Partners<br>Will You Be One?</h2>
-      <p class="section-desc light" style="margin:1rem auto 2.5rem;">Sponsor a class. Fund an outreach trip. Train a
-        facilitator. Support cultural heritage preservation. Every contribution directly fuels a Liberian young person's
-        transformation.</p>
-      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-        <a href="support.html" class="btn btn-gold" id="programs-cta-donate">Support Our Programs →</a>
-        <a href="get-involved.html" class="btn btn-secondary" id="programs-cta-involve">Get Involved →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER --> <!-- ============================================================
-       FOOTER
-  ============================================================ --> <!-- FOOTER -->
+<section class="h-section h-stemach" id="portfolio"><div class="container"><div class="h-head"><div><span class="section-label">Our portfolio</span><h2 class="section-title">Thirteen programs. <em>Five pillars.</em></h2></div><p class="section-desc">Each program sits within one of our five development pillars. Select a program to learn more.</p></div><div class="p-cards"><a class="p-card reveal" href="education.html#stemach"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-graduation"/></svg></span><span class="no">01</span></div><span class="p-pill">Human Capital &amp; Education</span><h3>STEMACH Enlightenment Education</h3><p>Integrated science, technology, arts, culture and heritage education developing Change Makers and Reformers.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="education.html#lifelong-learning"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></span><span class="no">02</span></div><span class="p-pill">Human Capital &amp; Education</span><h3>Education &amp; Lifelong Learning</h3><p>Literacy, vocational skills, adult learning, teacher development and community education outreach.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="culture.html#heritage-communities"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span><span class="no">03</span></div><span class="p-pill">Culture &amp; Heritage</span><h3>Heritage Community Development</h3><p>Connecting cultural identity with livelihoods, welfare, resilience and self-reliance.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="culture.html#culture-heritage"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="no">04</span></div><span class="p-pill">Culture &amp; Heritage</span><h3>Culture &amp; Heritage</h3><p>Preservation, documentation, festivals, traditional skills, performing arts and cultural tourism.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="culture.html#identity-project"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="no">05</span></div><span class="p-pill">Culture &amp; Heritage</span><h3>Liberia Identity Project</h3><p>Research, youth engagement, oral traditions and digital archives that strengthen Liberian identity.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="education.html#education-city"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg></span><span class="no">06</span></div><span class="p-pill">Human Capital &amp; Education</span><h3>Smart Growth Enlightenment Education City</h3><p>A flagship integrated campus for education, research, culture, innovation and community.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="education.html#scholarships"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="no">07</span></div><span class="p-pill">Human Capital &amp; Education</span><h3>Scholarship &amp; Student Development</h3><p>A USD $200M revolving fund for merit and need-based scholarships, mentorship and career development.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="community.html#community-development"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="no">08</span></div><span class="p-pill">Community Development</span><h3>Community Development</h3><p>Social welfare, livelihoods, agriculture, cooperatives, resilience and community participation.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="innovation.html"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></span><span class="no">09</span></div><span class="p-pill">Innovation &amp; Economy</span><h3>Innovation &amp; Entrepreneurship</h3><p>Research, enterprise development, incubation, market access and digital transformation.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="community.html#infrastructure"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-build"/></svg></span><span class="no">10</span></div><span class="p-pill">Infrastructure</span><h3>Sustainable Infrastructure</h3><p>Housing, water and sanitation, renewable energy, roads and green community planning.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="community.html#smart-growth"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg></span><span class="no">11</span></div><span class="p-pill">Infrastructure</span><h3>Smart Growth Communities</h3><p>Replicable model communities where infrastructure, education, economy and culture work together.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="culture.html#kendejah"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span><span class="no">12</span></div><span class="p-pill">Culture &amp; Heritage</span><h3>Kendejah Performing Arts Network</h3><p>A 1,000-acre performing arts institution and network for Liberian music, dance, theatre and film.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="p-card reveal" href="culture.html#eco-community"><div class="top"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></span><span class="no">13</span></div><span class="p-pill">Culture &amp; Heritage</span><h3>Heritage Cultural Smart Growth Eco-Community</h3><p>A 2,000-acre concept uniting heritage, environmental stewardship and smart planning.</p><span class="more">Learn more<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a></div></div></section><section class="h-section " id="profiles"><div class="container"><div class="p-split"><div class="sticky"><span class="section-label">Program profiles</span><h2 class="section-title">What every program <em>will tell you.</em></h2><div class="p-prose"><p>Detailed profiles are being prepared for each program and project. Each one will set out the same essentials, so partners and communities can see exactly what is planned, where and with whom.</p></div></div><div><ul class="p-checks"><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Program name</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Institutional pillar</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Purpose</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Objectives</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Target beneficiaries</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Geographic scope</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Implementation approach</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Partners</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Timeline</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Expected outputs</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Expected outcomes</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Impact indicators</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Opportunities for participation or partnership</span></li></ul></div></div></div></section><section class="h-section " aria-label="Get involved"><div class="container"><div class="h-join-card reveal"><span class="section-label light">Get involved</span><h2 class="section-title">Sponsor a program. <em>Partner on a project.</em></h2><p class="section-desc light">Every program is open to partners, sponsors and volunteers.</p><div class="h-center-cta" style="justify-content:flex-start;margin-top:2rem"><a href="partnerships.html" class="btn btn-gold">Partner with us<svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a href="support.html" class="btn btn-secondary">Sponsor a program</a></div></div></div></section>
   </main>
 
   <!-- layout:footer -->
@@ -669,8 +79,8 @@
     <div class="container">
       <div class="footer-news">
         <div>
-          <h2>Stories of transformation, <em>straight to your inbox.</em></h2>
-          <p>Programme news, cultural updates and ways to support Liberia&rsquo;s youth. No spam, ever.</p>
+          <h2>News from the journey, <em>straight to your inbox.</em></h2>
+          <p>Program updates, project milestones, events and ways to take part. No spam, ever.</p>
         </div>
         <form class="newsletter-form" action="https://formsubmit.co/tolbertinnovationhub@gmail.com" method="POST" data-subject="Newsletter sign-up"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="news-form">
@@ -684,29 +94,30 @@
       <div class="footer-main">
         <div class="footer-about">
           <a class="brand" href="index.html" aria-label="Joshua Legacy Foundation, home"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7L12 2.2Z"/></svg></span><span class="brand-text"><span class="brand-name">Joshua Legacy Foundation</span><span class="brand-sub">Liberia &middot; Est. 2020</span></span></a>
-          <p>Born from Liberian soil and raised on African wisdom, we believe every young Liberian carries the destiny of a nation inside them.</p>
-          <p class="footer-motto">Crafting Leaders. Celebrating Culture. Creating Transformation.</p>
+          <p>A faith-inspired development institution building self-reliant, wholesome functioning communities across Liberia.</p>
+          <p class="footer-motto">Leading communities from wilderness to promise, function and wholesomeness.</p>
         </div>
         <div class="footer-col">
-          <h3>Explore</h3>
+          <h3>Our Work</h3>
           <ul>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="corporate-profile.html">Corporate Profile</a></li>
-            <li><a href="programs.html">Programs</a></li>
-            <li><a href="addition.html">Program Overview</a></li>
-            <li><a href="identity-project.html">Identity Project</a></li>
-            <li><a href="culture.html">Our Culture</a></li>
-            <li><a href="stories.html">Stories</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="development-model.html">Development Model</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="culture.html">Culture &amp; Heritage</a></li>
+            <li><a href="community.html">Community Transformation</a></li>
+            <li><a href="innovation.html">Innovation &amp; Enterprise</a></li>
+            <li><a href="programs.html">Programs &amp; Projects</a></li>
             <li><a href="impact.html">Impact</a></li>
-            <li><a href="goals.html">Our Goals</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Take Part</h3>
+          <h3>Engage</h3>
           <ul>
+            <li><a href="partnerships.html">Partnerships</a></li>
+            <li><a href="news.html">News &amp; Events</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
             <li><a href="support.html">Donate</a></li>
-            <li><a href="get-involved.html">Volunteer</a></li>
-            <li><a href="about.html#partners">Partner With Us</a></li>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
@@ -726,8 +137,10 @@
       </div>
     </div>
   </footer>
+  <a href="#main" class="to-top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
   <!-- /layout:footer -->
 
   <script src="script.js"></script>
 </body>
+
 </html>
