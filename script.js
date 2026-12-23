@@ -66,24 +66,56 @@
     });
   });
 
-  /* The crossing: scroll position draws the arch, raises the sun, changes the words */
+  /* The crossing: scrolling brings the dawn, moves the canoe and changes the words */
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var scene = $('crossing');
-  if (scene && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var stage = scene.querySelector('.stage'), steps = scene.querySelectorAll('.crossing li'), queued = false;
+  if (scene && !calm) {
+    var stage = scene.querySelector('.stage'), steps = scene.querySelectorAll('.crossing li');
+    var aim = 0, pos = 0, moving = false;
     scene.classList.add('scene-on');
-    var draw = function () {
-      queued = false;
+    var paint = function () {
+      pos += (aim - pos) * 0.14;
+      if (Math.abs(aim - pos) < 0.0006) pos = aim;
+      var at = Math.min(steps.length - 1, Math.floor(pos * steps.length));
+      stage.style.setProperty('--p', pos.toFixed(4));
+      steps.forEach(function (li, i) { var c = i === at ? 'now' : i < at ? 'past' : ''; if (li.className !== c) li.className = c; });
+      moving = pos !== aim;
+      if (moving) requestAnimationFrame(paint);
+    };
+    var measure = function () {
       var head = parseFloat(getComputedStyle(stage).top) || 0;
       var run = scene.offsetHeight - stage.offsetHeight;
-      var p = Math.min(1, Math.max(0, (head - scene.getBoundingClientRect().top) / run));
-      var at = Math.min(steps.length - 1, Math.floor(p * steps.length));
-      stage.style.setProperty('--p', Math.min(1, .06 + p * 1.04).toFixed(4));
-      steps.forEach(function (li, i) { li.className = i === at ? 'now' : i < at ? 'past' : ''; });
+      aim = Math.min(1, Math.max(0, (head - scene.getBoundingClientRect().top) / (run * 0.94)));
+      if (!moving) { moving = true; requestAnimationFrame(paint); }
     };
-    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    draw();
+    addEventListener('scroll', measure, { passive: true });
+    addEventListener('resize', measure);
+    measure();
+  }
+
+  /* Pillars rise, portraits open, the city's acreage counts up, once each */
+  if (!calm && 'IntersectionObserver' in window) {
+    var count = function (el) {
+      var end = 5000, t0 = performance.now(), node = el.firstChild;
+      (function tick(now) {
+        var k = Math.min(1, Math.max(0, (now - t0) / 1500)), v = Math.round(end * (1 - Math.pow(1 - k, 4)));
+        node.data = v.toLocaleString('en-US') + ' acres';
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    };
+    var show = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        show.unobserve(en.target);
+        en.target.classList.remove('to-move');
+        if (en.target.classList.contains('fig')) count(en.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.pillars, .portraits a, .bleed, .flagship li:first-child .fig').forEach(function (el) {
+      var box = el.classList.contains('pillars') ? el.parentNode : el;
+      if (box.getBoundingClientRect().top < innerHeight) return;
+      box.classList.add('to-move'); show.observe(box);
+    });
   }
 
   /* Reveal on scroll (older pages) -------------------------------------- */
