@@ -4,48 +4,47 @@
    Enhanced for Professional Appeal
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap');
 
 /* ============================================================
    CSS CUSTOM PROPERTIES — REFINED LIBERIAN COLOR PALETTE
    ============================================================ */
 :root {
   /* Liberian Flag Colors - Refined for Professional Use */
-  --red: #BF0A30;
-  --red-dark: #8B0720;
-  --red-light: #D4174A;
-  --red-subtle: #F0E6EA;
+  --red: #5B2A9D;
+  --red-dark: #3B1478;
+  --red-light: #7A48C4;
+  --red-subtle: #F1ECFA;
   --white: #FFFFFF;
-  --blue: #002868;
-  --blue-dark: #001A4A;
-  --blue-light: #1A3A8F;
-  --blue-mid: #0B4596;
-  --blue-subtle: #E8EEF7;
+  --blue: #280068;
+  --blue-dark: #1A0047;
+  --blue-light: #4A1D9E;
+  --blue-mid: #3B1478;
+  --blue-subtle: #F4F1FA;
 
   /* Earth Tones — African Warmth - Enhanced */
-  --gold: #C9952A;
-  --gold-light: #D4A843;
-  --gold-pale: #FDF3DC;
-  --gold-subtle: #FFF9E6;
-  --brown: #6B3A1F;
-  --brown-light: #A0522D;
-  --earth: #8B6914;
-  --sand: #F5EDD8;
-  --clay: #C2845A;
-  --green: #1A5C2A;
-  --green-light: #2D8A3E;
+  --gold: #D7A74F;
+  --gold-light: #EBC47C;
+  --gold-pale: #FBF3E3;
+  --gold-subtle: #FDF9F0;
+  --brown: #5B2A9D;
+  --brown-light: #7A48C4;
+  --earth: #8A6420;
+  --sand: #F4F1FA;
+  --clay: #D7A74F;
+  --green: #5F721C;
+  --green-light: #768C26;
 
   /* Neutrals - Enhanced for Better Contrast */
-  --dark: #1A1008;
-  --charcoal: #2D2416;
-  --text: #2C1810;
-  --text-secondary: #4A3728;
-  --text-muted: #6B5744;
-  --text-light: #8B7B6B;
-  --border: #E8D5B7;
-  --border-light: #F0E6D8;
-  --bg-light: #FDFAF4;
-  --bg-cream: #F7F0E0;
+  --dark: #1D1330;
+  --charcoal: #2B2042;
+  --text: #1D1330;
+  --text-secondary: #3F3557;
+  --text-muted: #5D5570;
+  --text-light: #756D88;
+  --border: #DDD5EC;
+  --border-light: #ECE7F5;
+  --bg-light: #FFFFFF;
+  --bg-cream: #F4F1FA;
   --bg-white: #FFFFFF;
 
   /* Decorative - Refined Kente Pattern */
@@ -66,12 +65,12 @@
   --radius-lg: 20px;
   --radius-xl: 32px;
   --radius-full: 50px;
-  --shadow-sm: 0 2px 8px rgba(26, 8, 0, .06);
-  --shadow-md: 0 4px 16px rgba(26, 8, 0, .08);
-  --shadow-lg: 0 8px 32px rgba(26, 8, 0, .12);
-  --shadow-xl: 0 16px 48px rgba(26, 8, 0, .16);
-  --shadow-2xl: 0 24px 64px rgba(26, 8, 0, .20);
-  --shadow-glow: 0 0 40px rgba(201, 149, 42, 0.15);
+  --shadow-sm: 0 2px 8px rgba(29, 19, 48, .06);
+  --shadow-md: 0 4px 16px rgba(29, 19, 48, .08);
+  --shadow-lg: 0 8px 32px rgba(29, 19, 48, .12);
+  --shadow-xl: 0 16px 48px rgba(29, 19, 48, .16);
+  --shadow-2xl: 0 24px 64px rgba(29, 19, 48, .20);
+  --shadow-glow: 0 0 40px rgba(215, 167, 79, 0.15);
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -94,7 +93,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
   color: var(--text);
   background: var(--bg-light);
   line-height: 1.7;
@@ -106,7 +105,7 @@ h2,
 h3,
 h4,
 h5 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Archivo', sans-serif;
   line-height: 1.2;
   color: var(--blue);
 }
@@ -154,7 +153,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 20px rgba(0, 40, 104, .3);
+  box-shadow: 0 2px 20px rgba(40, 0, 104, .3);
   transition: var(--transition);
 }
 
@@ -184,7 +183,7 @@ img {
 }
 
 .logo h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 1.35rem;
   font-weight: 900;
   color: var(--gold-light);
@@ -198,7 +197,7 @@ img {
   color: rgba(255, 255, 255, .75);
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 500;
 }
 
@@ -220,13 +219,13 @@ img {
   border-radius: 6px;
   transition: var(--transition);
   text-transform: uppercase;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   white-space: nowrap;
 }
 
 .nav-quick a:hover,
 .nav-quick a.active {
-  background: rgba(191, 10, 48, 0.75);
+  background: rgba(91, 42, 157, 0.75);
   color: #fff;
 }
 
@@ -249,7 +248,7 @@ img {
   border: 1px solid rgba(255, 255, 255, 0.08);
   transition: var(--transition);
   text-transform: uppercase;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   display: block;
   text-align: center;
 }
@@ -275,7 +274,7 @@ img {
   border-color: var(--gold-light);
   color: var(--dark);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(201, 149, 42, .45);
+  box-shadow: 0 6px 20px rgba(215, 167, 79, .45);
 }
 
 /* ---- Navbar right-side action area ---- */
@@ -300,14 +299,14 @@ img {
   padding: 0.5rem 1.1rem;
   border-radius: 50px;
   transition: var(--transition);
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   white-space: nowrap;
 }
 
 .navbar-donate:hover {
   background: var(--gold-light);
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(201, 149, 42, .45);
+  box-shadow: 0 4px 16px rgba(215, 167, 79, .45);
 }
 
 /* ============================================================
@@ -435,7 +434,7 @@ img {
 }
 
 .drawer-header .drawer-logo {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 1.05rem;
   font-weight: 900;
   color: var(--gold-light);
@@ -444,7 +443,7 @@ img {
 
 .drawer-header .drawer-logo span {
   display: block;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 0.6rem;
   color: rgba(255, 255, 255, .6);
   letter-spacing: 1.5px;
@@ -488,7 +487,7 @@ img {
   align-items: center;
   gap: 10px;
   color: rgba(255, 255, 255, .85);
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -501,7 +500,7 @@ img {
 
 .drawer-nav a:hover,
 .drawer-nav a.active {
-  background: rgba(191, 10, 48, .7);
+  background: rgba(91, 42, 157, .7);
   border-color: var(--red);
   color: #fff;
   padding-left: 1.4rem;
@@ -522,7 +521,7 @@ img {
   border-color: var(--gold-light);
   padding-left: 1.1rem;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(201, 149, 42, .45);
+  box-shadow: 0 6px 20px rgba(215, 167, 79, .45);
 }
 
 /* Drawer footer info */
@@ -559,20 +558,20 @@ img {
   cursor: pointer;
   border: 2px solid transparent;
   transition: var(--transition);
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   text-decoration: none;
 }
 
 .btn-primary {
   background: var(--red);
   color: #fff;
-  box-shadow: 0 4px 20px rgba(191, 10, 48, .35);
+  box-shadow: 0 4px 20px rgba(91, 42, 157, .35);
 }
 
 .btn-primary:hover {
   background: var(--red-dark);
   transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(191, 10, 48, .45);
+  box-shadow: 0 8px 30px rgba(91, 42, 157, .45);
   color: #fff;
 }
 
@@ -592,13 +591,13 @@ img {
 .btn-gold {
   background: var(--gold);
   color: var(--dark);
-  box-shadow: 0 4px 20px rgba(201, 149, 42, .35);
+  box-shadow: 0 4px 20px rgba(215, 167, 79, .35);
 }
 
 .btn-gold:hover {
   background: var(--gold-light);
   transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(201, 149, 42, .5);
+  box-shadow: 0 8px 30px rgba(215, 167, 79, .5);
 }
 
 .btn-outline-blue {
@@ -622,7 +621,7 @@ img {
   display: flex;
   align-items: center;
   background:
-    linear-gradient(160deg, rgba(0, 40, 104, .82) 0%, rgba(139, 7, 32, .78) 60%, rgba(0, 0, 0, .55) 100%),
+    linear-gradient(160deg, rgba(40, 0, 104, .82) 0%, rgba(91, 42, 157, .78) 60%, rgba(0, 0, 0, .55) 100%),
     url('https://i.ibb.co/SDT1cs0Y/Uagadou-aes.jpg') center/cover no-repeat fixed;
   overflow: hidden;
 }
@@ -657,8 +656,8 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(201, 149, 42, .2);
-  border: 1px solid rgba(201, 149, 42, .5);
+  background: rgba(215, 167, 79, .2);
+  border: 1px solid rgba(215, 167, 79, .5);
   color: var(--gold-light);
   padding: 8px 20px;
   border-radius: 50px;
@@ -676,12 +675,12 @@ img {
   font-size: 1.05rem;
   color: var(--gold-light);
   margin-bottom: 1rem;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   opacity: 0.9;
 }
 
 .hero h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   font-size: clamp(2.8rem, 6vw, 5.5rem);
   font-weight: 900;
   color: #fff;
@@ -722,7 +721,7 @@ img {
 
 .hero-stat .num {
   display: block;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 2.8rem;
   color: var(--gold-light);
   line-height: 1;
@@ -772,7 +771,7 @@ img {
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .section-label::before {
@@ -834,7 +833,7 @@ img {
   font-size: 1.15rem;
   color: rgba(255, 255, 255, .9);
   font-style: italic;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
 }
 
 .welcome-strip span {
@@ -882,7 +881,7 @@ img {
 }
 
 .intro-image-badge .big-num {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 2.5rem;
   line-height: 1;
   display: block;
@@ -950,7 +949,7 @@ img {
   font-weight: 700;
   color: var(--blue);
   margin-bottom: 2px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .intro-value p {
@@ -1007,7 +1006,7 @@ img {
 }
 
 .culture-proverb {
-  background: rgba(201, 149, 42, .12);
+  background: rgba(215, 167, 79, .12);
   border-left: 4px solid var(--gold);
   padding: 1.5rem 1.8rem;
   margin: 1.5rem 0;
@@ -1015,7 +1014,7 @@ img {
 }
 
 .culture-proverb p {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   font-style: italic;
   font-size: 1.15rem;
   color: var(--gold-light);
@@ -1091,7 +1090,7 @@ img {
   color: var(--gold-light);
   font-size: 1rem;
   margin-bottom: 0.5rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -1189,7 +1188,7 @@ img {
   font-size: 1.1rem;
   color: var(--blue);
   margin-bottom: 0.7rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -1263,7 +1262,7 @@ img {
 }
 
 .stat-block .stat-num {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 3.5rem;
   color: var(--gold-light);
   line-height: 1;
@@ -1432,12 +1431,12 @@ img {
   font-size: 5rem;
   color: var(--gold);
   opacity: 0.25;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   line-height: 1;
 }
 
 .proverb-card .proverb-text {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   font-style: italic;
   font-size: 1.1rem;
   color: var(--text);
@@ -1502,7 +1501,7 @@ img {
 }
 
 .testimonial-quote {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   font-style: italic;
   font-size: 1rem;
   color: rgba(255, 255, 255, .88);
@@ -1528,7 +1527,7 @@ img {
   font-size: 1.1rem;
   color: #fff;
   flex-shrink: 0;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
 }
 
 .author-name {
@@ -1603,7 +1602,7 @@ img {
   font-weight: 900;
   color: var(--dark);
   margin: 60px auto 0;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   border: 4px solid rgba(255, 255, 255, .3);
 }
 
@@ -1621,7 +1620,7 @@ img {
   font-size: 1.1rem;
   color: var(--blue);
   margin-bottom: 0.3rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -1694,7 +1693,7 @@ img {
   margin-bottom: 0.8rem;
   padding-bottom: 0.6rem;
   border-bottom: 2px solid var(--border);
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .partner-category p {
@@ -1759,7 +1758,7 @@ img {
   color: var(--gold-light);
   font-size: 1.1rem;
   margin-bottom: 0.4rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .cta-option p {
@@ -1819,7 +1818,7 @@ img {
   border: 2px solid var(--border);
   border-radius: var(--radius);
   font-size: 0.95rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   color: var(--text);
   background: var(--bg-light);
   transition: var(--transition);
@@ -1831,7 +1830,7 @@ img {
 .form-group textarea:focus {
   border-color: var(--blue);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(0, 40, 104, .1);
+  box-shadow: 0 0 0 3px rgba(40, 0, 104, .1);
 }
 
 .form-group textarea {
@@ -1885,7 +1884,7 @@ img {
   letter-spacing: 0.8px;
   color: var(--red);
   margin-bottom: 2px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -1903,7 +1902,7 @@ img {
 }
 
 .contact-proverb p {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   font-style: italic;
   font-size: 1.05rem;
   margin-bottom: 0.5rem;
@@ -1960,7 +1959,7 @@ img {
   width: 280px;
   outline: none;
   transition: var(--transition);
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .newsletter-form input::placeholder {
@@ -1996,7 +1995,7 @@ img {
 }
 
 .footer-brand h4 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 1.4rem;
   color: var(--gold-light);
   margin-bottom: 0.5rem;
@@ -2007,7 +2006,7 @@ img {
   color: rgba(255, 255, 255, .6);
   font-size: 0.9rem;
   margin-bottom: 1rem;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
 }
 
 .footer-brand p {
@@ -2022,7 +2021,7 @@ img {
   text-transform: uppercase;
   letter-spacing: 1.5px;
   margin-bottom: 1.2rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2129,7 +2128,7 @@ img {
 }
 
 .about-header {
-  background: linear-gradient(160deg, rgba(0, 40, 104, 0.8) 0%, rgba(139, 7, 32, 0.7) 100%),
+  background: linear-gradient(160deg, rgba(40, 0, 104, 0.8) 0%, rgba(91, 42, 157, 0.7) 100%),
     url('https://i.ibb.co/nszr8Rnn/Agbadja-Benin-Togo-A-graceful-dance-from-the-Ewe-people-fluid-movements-and-intricate-footwork.jpg') center/cover no-repeat !important;
 }
 
@@ -2205,7 +2204,7 @@ img {
 }
 
 .vision-box p {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 1.2rem;
   font-style: italic;
   line-height: 1.8;
@@ -2221,7 +2220,7 @@ img {
 }
 
 .mission-box p {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 1.1rem;
   font-style: italic;
   color: var(--text);
@@ -2250,7 +2249,7 @@ img {
   font-size: 1rem;
   color: var(--blue);
   margin-bottom: 0.5rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2286,7 +2285,7 @@ img {
   font-size: 1rem;
   color: var(--blue);
   margin-bottom: 0.4rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2325,14 +2324,14 @@ img {
   font-weight: 900;
   font-size: 1.1rem;
   flex-shrink: 0;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
 }
 
 .goal-content h3 {
   font-size: 1rem;
   color: var(--blue);
   margin-bottom: 0.3rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2398,7 +2397,7 @@ img {
   font-size: 1.05rem;
   color: var(--blue);
   margin-bottom: 0.2rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2491,7 +2490,7 @@ img {
   margin-bottom: 0.8rem;
   padding-bottom: 0.6rem;
   border-bottom: 2px solid var(--border);
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .partner-list p {
@@ -2525,7 +2524,7 @@ img {
   font-size: 0.95rem;
   color: var(--blue);
   margin-bottom: 0.4rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2553,7 +2552,7 @@ img {
   font-size: 1rem;
   color: var(--earth);
   margin-bottom: 0.4rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2613,7 +2612,7 @@ img {
 }
 
 .metric-number {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 3rem;
   color: var(--red);
   line-height: 1;
@@ -2656,7 +2655,7 @@ img {
   font-size: 1.05rem;
   color: var(--blue);
   margin-bottom: 0.5rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2704,7 +2703,7 @@ img {
   font-size: 0.95rem;
   color: var(--earth);
   margin-bottom: 0.4rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2762,7 +2761,7 @@ img {
   font-size: 0.95rem;
   color: var(--text-muted);
   margin-bottom: 0.8rem;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
 }
 
 .testimonial .attribution {
@@ -2836,7 +2835,7 @@ img {
   font-size: 1rem;
   color: var(--blue);
   margin-bottom: 0.4rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2849,7 +2848,7 @@ img {
   color: var(--blue);
   font-size: 1.2rem;
   margin-bottom: 1.2rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2870,7 +2869,7 @@ img {
   color: var(--earth);
   font-size: 0.95rem;
   margin-bottom: 0.3rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2897,7 +2896,7 @@ img {
   font-size: 0.92rem;
   color: var(--blue);
   margin-bottom: 0.8rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -2995,7 +2994,7 @@ img {
 .story-body em {
   font-style: italic;
   color: var(--blue);
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
 }
 
 .thread-list {
@@ -3066,7 +3065,7 @@ img {
   color: var(--earth);
   font-size: 0.95rem;
   margin-bottom: 0.3rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -3088,7 +3087,7 @@ img {
   color: var(--blue);
   font-size: 0.95rem;
   margin-bottom: 0.3rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
@@ -3471,7 +3470,7 @@ img {
    SUPPORT PAGE STYLES
    ============================================================ */
 .support-header {
-  background: linear-gradient(160deg, rgba(0, 40, 104, 0.85) 0%, rgba(139, 7, 32, 0.75) 100%),
+  background: linear-gradient(160deg, rgba(40, 0, 104, 0.85) 0%, rgba(91, 42, 157, 0.75) 100%),
     url('https://i.ibb.co/RGv3gCBx/e901e45c2b6d14c3191ba06bc2f2328c.jpg') center/cover no-repeat !important;
 }
 
@@ -3513,7 +3512,7 @@ img {
 }
 
 .impact-amount {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 3.5rem;
   color: var(--blue);
   margin-bottom: 1rem;
@@ -3648,7 +3647,7 @@ img {
 }
 
 .level-amount {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
   color: var(--red);
@@ -3814,12 +3813,12 @@ img {
    CONTACT PAGE STYLES
    ============================================================ */
 .contact-header {
-  background: linear-gradient(160deg, rgba(0, 40, 104, 0.85) 0%, rgba(139, 7, 32, 0.75) 100%),
+  background: linear-gradient(160deg, rgba(40, 0, 104, 0.85) 0%, rgba(91, 42, 157, 0.75) 100%),
     url('https://i.ibb.co/SDT1cs0Y/Uagadou-aes.jpg') center/cover no-repeat !important;
 }
 
 .programs-header {
-  background: linear-gradient(160deg, rgba(0, 40, 104, 0.85) 0%, rgba(139, 7, 32, 0.75) 100%),
+  background: linear-gradient(160deg, rgba(40, 0, 104, 0.85) 0%, rgba(91, 42, 157, 0.75) 100%),
     url('https://i.ibb.co/SDT1cs0Y/Uagadou-aes.jpg') center/cover no-repeat !important;
 }
 
@@ -3942,7 +3941,7 @@ img {
 .Submit-button:hover {
   background: var(--red);
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(191, 10, 48, .3);
+  box-shadow: 0 8px 25px rgba(91, 42, 157, .3);
 }
 
 .info-box {
@@ -4135,7 +4134,7 @@ img {
   color: #fff;
   font-size: 3rem;
   margin-bottom: 1.5rem;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Archivo', sans-serif;
 }
 
 .cta-card p {
