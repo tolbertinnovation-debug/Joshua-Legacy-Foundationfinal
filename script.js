@@ -66,6 +66,26 @@
     });
   });
 
+  /* The crossing: scroll position draws the arch, raises the sun, changes the words */
+  var scene = $('crossing');
+  if (scene && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var stage = scene.querySelector('.stage'), steps = scene.querySelectorAll('.crossing li'), queued = false;
+    scene.classList.add('scene-on');
+    var draw = function () {
+      queued = false;
+      var head = parseFloat(getComputedStyle(stage).top) || 0;
+      var run = scene.offsetHeight - stage.offsetHeight;
+      var p = Math.min(1, Math.max(0, (head - scene.getBoundingClientRect().top) / run));
+      var at = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      stage.style.setProperty('--p', Math.min(1, .06 + p * 1.04).toFixed(4));
+      steps.forEach(function (li, i) { li.className = i === at ? 'now' : i < at ? 'past' : ''; });
+    };
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    draw();
+  }
+
   /* Reveal on scroll (older pages) -------------------------------------- */
   var faders = document.querySelectorAll('.fade-in');
   if ('IntersectionObserver' in window) {

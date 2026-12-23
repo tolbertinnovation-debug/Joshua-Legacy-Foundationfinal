@@ -9,7 +9,7 @@ Static site served by GitHub Pages from `main`. No build step is needed to publi
 - `styles.css`: base styles for the earlier pages
 - `brand.css`: the brand system, type scale and layout rules for every page; loaded last
 - `assets/fonts/`: Literata (headings) and Source Sans 3 (text), SIL Open Font License
-- `script.js`: menu, forms, reveal on scroll
+- `script.js`: menu, forms, the scroll-drawn crossing on the home page, reveal on scroll
 - `assets/brand/`: logos as SVG (`logo`, `mark` and `stemach`, each with a `-reversed` version for purple backgrounds), favicon and share image
 - `assets/photos/`: photographs and illustrations
 
