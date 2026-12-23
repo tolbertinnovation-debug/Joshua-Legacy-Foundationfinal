@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /debug.html
-Disallow: /test.html
-
-Sitemap: https://joshualegacyfoundation.org/sitemap.xml

@@ -19,32 +19,12 @@ The site showcases:
 ## File Structure
 
 ```
-├── index.html               # Homepage
-├── about.html, team.html, development-model.html, impact.html     # The Foundation
-├── education.html, culture.html, identity-project.html,
-│   community.html, innovation.html, programs.html                # Our Work
-├── partnerships.html, news.html, get-involved.html,
-│   support.html, contact.html                                    # Engage
-├── goals.html, challenge.html, addition.html, get-in-touch.html  # Redirects to the new pages
-├── 404.html                 # Branded not-found page (GitHub Pages serves it automatically)
-├── sitemap.xml, robots.txt  # Search-engine files: add new pages to sitemap.xml
-├── styles.css               # Original component styles used by the inner pages
-├── theme.css                # 2026 design system: tokens, header, drawer, footer, page headers, homepage
-├── script.js                # Drawer, reveal-on-scroll, counters, proverb carousel, forms
-└── tools/build_layout.py    # Writes the shared header, drawer, footer and icons into every page
+├── index.html        # Main website with all sections
+├── styles.css        # Complete responsive styling
+├── script.js         # Interactive features and forms
+├── README.md         # This documentation
+└── images/          # Folder for website images (to be added)
 ```
-
-### Shared header, menu and footer
-
-The header, slide-out menu, footer and icon set are identical on every page and are
-generated. To change a nav link, contact detail or footer text, edit the templates at the
-top of `tools/build_layout.py` and run:
-
-```bash
-python3 tools/build_layout.py
-```
-
-Do not edit the regions between `<!-- layout:… -->` markers by hand: they are overwritten.
 
 ## Getting Started
 
@@ -121,17 +101,15 @@ Update in `index.html`:
 - Service areas: All 15 counties of Liberia + Mano River Union
 - Contact email: info@joshualegacy.org
 
-### Color Scheme & Type
-Design tokens live at the top of `theme.css`:
+### Color Scheme
+Edit CSS variables in `styles.css`:
 ```css
 :root {
-    --navy-900: #0A1F44;   /* Liberian navy: headings, dark sections */
-    --red-600:  #B7142F;   /* Liberian red: primary actions, accents */
-    --gold-500: #D4A23F;   /* Warm gold: highlights on dark */
-    --cream-50: #FCFAF5;   /* Page background */
+    --primary-color: #2c5f7f;      /* Main blue */
+    --secondary-color: #ff6b35;    /* Orange accent */
+    --accent-color: #ffd60a;       /* Yellow highlight */
 }
 ```
-Headings use Fraunces, body text uses Inter (both from Google Fonts).
 
 ### Content Updates
 - **Mission Statement**: Update hero section tagline
@@ -142,17 +120,15 @@ Headings use Fraunces, body text uses Inter (both from Google Fonts).
 
 ### Form Integration
 
-All forms (contact, get involved, newsletter) post to [FormSubmit](https://formsubmit.co),
-which emails each submission to **tolbertinnovationhub@gmail.com**. No account is needed.
+**Contact Form**: Connect to backend service:
+```html
+<form action="https://formspree.io/f/YOUR_ID" method="POST">
+```
 
-- **First-time activation:** the first submission sends an activation email to that inbox.
-  Click the link in it once; after that, every submission arrives as an email.
-- **Change the recipient:** replace the address in every `formsubmit.co/...` form action
-  (search the `.html` files and `tools/build_layout.py`), then activate the new address.
-- **Hide the address (optional):** after activation, FormSubmit gives a random alias. Use it
-  in place of the email address in the form actions.
-- If sending ever fails, the site opens the visitor's email app with their message
-  addressed to info@joshualegacyfoundation.org, so nothing is lost.
+**Newsletter**: Integrate email service:
+```html
+<form action="YOUR_MAILCHIMP_URL" method="POST">
+```
 
 ## Design Features
 
