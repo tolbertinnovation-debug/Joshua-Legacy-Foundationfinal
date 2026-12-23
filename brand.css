@@ -328,3 +328,5 @@ main .content-section h2 + :is(.growth-card, .stories-highlight-grid, .impact-gr
 .site-footer .news-row input, .site-footer .news-row .btn { height: 50px; margin: 0; }
 .stories-grid .story-card { padding: 1.5rem; }
 .stories-cta { margin-top: 1.5rem; }
+.big-rows .fig small { display: block; margin-top: .4rem; font: 700 1rem/1.3 var(--body); letter-spacing: 0; color: #E4DCF4; }
+.section-highlight { margin-top: 2rem; }
