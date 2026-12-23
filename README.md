@@ -7,7 +7,8 @@ Static site served by GitHub Pages from `main`. No build step is needed to publi
 - `index.html`, `about.html`, `stemach.html`, `heritage.html`, `culture.html`, `community.html`, `flagship.html`, `news.html`, `programs.html`, `get-involved.html`, `contact.html`: the pages in the website content document
 - The other `.html` pages are the earlier site, restyled in the new brand
 - `styles.css`: base styles for the earlier pages
-- `brand.css`: the brand system and all newer sections; loaded last
+- `brand.css`: the brand system, type scale and layout rules for every page; loaded last
+- `assets/fonts/`: Literata (headings) and Source Sans 3 (text), SIL Open Font License
 - `script.js`: menu, forms, reveal on scroll
 - `assets/brand/`: logos as SVG (`logo`, `mark` and `stemach`, each with a `-reversed` version for purple backgrounds), favicon and share image
 - `assets/photos/`: photographs and illustrations
