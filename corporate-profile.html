@@ -26,16 +26,11 @@
         .staff-card:hover { transform: translateY(-5px); }
         .staff-card h4 { margin-top: 0; color: var(--blue); }
         .staff-card .role { font-weight: bold; color: var(--red); display: block; margin-bottom: 15px; font-size: 0.9rem; text-transform: uppercase; }
-        .partner-list { columns: 2; column-gap: 40px; }
-        @media (max-width: 768px) { .partner-list { columns: 1; } }
         .values-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
         .value-item { background: var(--bg-light); padding: 20px; border-radius: 8px; }
         .value-item strong { color: var(--blue); display: block; margin-bottom: 5px; }
         .strategic-list li { margin-bottom: 15px; padding-left: 10px; }
         .organization-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
-        .org-card { background: #fff; padding: 25px; border-radius: 10px; border: 1px solid #eee; }
-        .org-card h5 { color: var(--blue); margin-bottom: 10px; font-size: 1.1rem; }
-        .org-card p { font-size: 0.9rem; margin-bottom: 5px; color: #666; }
     </style>
 </head>
 <body>
@@ -57,7 +52,7 @@
       <a class="brand" href="index.html"><img src="assets/brand/logo-reversed.svg" alt="The Joshua Legacy Foundation, home" width="594" height="263"></a>
       <button class="menu-close" id="drawerCloseBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Close</button>
     </div>
-    <nav class="wrap menu-groups" aria-label="All pages"><div><h2>Foundation</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="team.html">Our team</a></li><li><a href="corporate-profile.html" aria-current="page">Corporate profile</a></li><li><a href="goals.html">Our goals</a></li><li><a href="impact.html">Impact</a></li><li><a href="about.html#partners">Partners</a></li></ul></div><div><h2>Our work</h2><ul><li><a href="stemach.html">STEMACH</a></li><li><a href="heritage.html">Heritage Community Development</a></li><li><a href="culture.html">Culture &amp; Heritage</a></li><li><a href="community.html">Community Transformation</a></li><li><a href="projects.html">Projects</a></li><li><a href="flagship.html">Flagship Initiatives</a></li><li><a href="programs.html">Programs</a></li><li><a href="identity-project.html">Identity Project</a></li></ul></div><div><h2>Take part</h2><ul><li><a href="get-involved.html">Get involved</a></li><li><a href="support.html">Support us</a></li><li><a href="news.html">News &amp; Events</a></li><li><a href="testimonials.html">Testimonials</a></li><li><a href="stories.html">Youth pathways</a></li><li><a href="contact.html">Contact us</a></li></ul></div></nav>
+    <nav class="wrap menu-groups" aria-label="All pages"><div><h2>Foundation</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="team.html">Our team</a></li><li><a href="corporate-profile.html" aria-current="page">Corporate profile</a></li><li><a href="goals.html">Our goals</a></li><li><a href="impact.html">Impact</a></li></ul></div><div><h2>Our work</h2><ul><li><a href="stemach.html">STEMACH</a></li><li><a href="heritage.html">Heritage Community Development</a></li><li><a href="culture.html">Culture &amp; Heritage</a></li><li><a href="community.html">Community Transformation</a></li><li><a href="projects.html">Projects</a></li><li><a href="flagship.html">Flagship Initiatives</a></li><li><a href="programs.html">Programs</a></li><li><a href="identity-project.html">Identity Project</a></li></ul></div><div><h2>Take part</h2><ul><li><a href="get-involved.html">Get involved</a></li><li><a href="support.html">Support us</a></li><li><a href="news.html">News &amp; Events</a></li><li><a href="testimonials.html">Testimonials</a></li><li><a href="stories.html">Youth pathways</a></li><li><a href="contact.html">Contact us</a></li></ul></div></nav>
     <div class="wrap menu-foot"><a href="mailto:info@joshualegacyfoundation.org">info@joshualegacyfoundation.org</a><a href="tel:+231772257667">+231 772 257 667</a><span>Monrovia, Liberia</span></div>
   </div>
   <!-- /layout:header -->
@@ -143,29 +138,6 @@
         </div>
       </div>
 
-      <!-- PARTNERSHIPS -->
-      <div class="profile-card fade-in">
-        <h2>Strategic Partnerships</h2>
-        <p>TJLF is created to establish strategic educational logistics support partnerships with institutions including:</p>
-        <div class="partner-list">
-          <ul>
-            <li>Liberia Baptist Missionary Educational Convention (LBMEC)</li>
-            <li>Cambridge International School</li>
-            <li>Howard University (Washington, DC)</li>
-            <li>American University (Washington, DC)</li>
-            <li>William R. Tolbert Baptist University (Liberia)</li>
-            <li>Georgia Institute of Technology (USA)</li>
-            <li>Gremlin State University (USA)</li>
-            <li>Johns Hopkins University (USA)</li>
-            <li>University of Oxford (UK)</li>
-            <li>University of Cambridge (UK)</li>
-            <li>London School of Economics (UK)</li>
-            <li>Children Against Force Labor (CAFOL)</li>
-            <li>Cuttington University College (Liberia)</li>
-          </ul>
-        </div>
-      </div>
-
       <!-- ADMINISTRATION -->
       <div class="profile-section fade-in">
         <h2>Interim Administration</h2>
@@ -200,43 +172,6 @@
         </div>
       </div>
 
-      <!-- ORGANIZATION DIRECTORY -->
-      <div class="profile-section fade-in">
-        <h2>Partner Organizations Directory</h2>
-        <div class="organization-directory">
-          <div class="org-card">
-            <h5>QuantumXchange LLC</h5>
-            <p>1309 Coffeen Dr., Ste 1200, Sheridan, WY 82801, USA</p>
-            <p>www.quantumxchange.io</p>
-          </div>
-          <div class="org-card">
-            <h5>AfricAir Aviation Services</h5>
-            <p>10350 Richmond Ave, Houston, Texas 77042</p>
-            <p>jay.tolbert@africairflights.com</p>
-          </div>
-          <div class="org-card">
-            <h5>African Finance Regulatory Authority (AFRA)</h5>
-            <p>AFRA Towers, Harare, Zimbabwe</p>
-            <p>www.afra.gov.africa</p>
-          </div>
-          <div class="org-card">
-            <h5>GB Group Global LLC</h5>
-            <p>Washington, DC 20003</p>
-            <p>Attn: Dr. Gloria B. Herndon</p>
-          </div>
-          <div class="org-card">
-            <h5>Garnett & Associates, Inc.</h5>
-            <p>Congo Town, Montserrado, Liberia</p>
-            <p>lawgarnett@yahoo.com</p>
-          </div>
-          <div class="org-card">
-            <h5>Paradise Investment Group (Liberia) Ltd</h5>
-            <p>Sinkor, Monrovia, Liberia</p>
-            <p>www.paradiseinvestmentgroup.com</p>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -256,7 +191,7 @@
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
-      <div class="foot-links"><div><h3>Foundation</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="team.html">Our team</a></li><li><a href="corporate-profile.html">Corporate profile</a></li><li><a href="goals.html">Our goals</a></li><li><a href="impact.html">Impact</a></li><li><a href="about.html#partners">Partners</a></li></ul></div><div><h3>Our work</h3><ul><li><a href="stemach.html">STEMACH</a></li><li><a href="heritage.html">Heritage Community Development</a></li><li><a href="culture.html">Culture &amp; Heritage</a></li><li><a href="community.html">Community Transformation</a></li><li><a href="projects.html">Projects</a></li><li><a href="flagship.html">Flagship Initiatives</a></li><li><a href="programs.html">Programs</a></li><li><a href="identity-project.html">Identity Project</a></li></ul></div><div><h3>Take part</h3><ul><li><a href="get-involved.html">Get involved</a></li><li><a href="support.html">Support us</a></li><li><a href="news.html">News &amp; Events</a></li><li><a href="testimonials.html">Testimonials</a></li><li><a href="stories.html">Youth pathways</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
+      <div class="foot-links"><div><h3>Foundation</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="team.html">Our team</a></li><li><a href="corporate-profile.html">Corporate profile</a></li><li><a href="goals.html">Our goals</a></li><li><a href="impact.html">Impact</a></li></ul></div><div><h3>Our work</h3><ul><li><a href="stemach.html">STEMACH</a></li><li><a href="heritage.html">Heritage Community Development</a></li><li><a href="culture.html">Culture &amp; Heritage</a></li><li><a href="community.html">Community Transformation</a></li><li><a href="projects.html">Projects</a></li><li><a href="flagship.html">Flagship Initiatives</a></li><li><a href="programs.html">Programs</a></li><li><a href="identity-project.html">Identity Project</a></li></ul></div><div><h3>Take part</h3><ul><li><a href="get-involved.html">Get involved</a></li><li><a href="support.html">Support us</a></li><li><a href="news.html">News &amp; Events</a></li><li><a href="testimonials.html">Testimonials</a></li><li><a href="stories.html">Youth pathways</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
         <div><h3>Contact</h3><ul><li>Monrovia, Liberia</li><li><a href="tel:+231772257667">+231 772 257 667</a></li><li><a href="mailto:info@joshualegacyfoundation.org">info@joshualegacyfoundation.org</a></li></ul></div>
       </div>
       <p class="foot-legal">&copy; <span id="footerYear">2026</span> The Joshua Legacy Foundation. Registered NGO, Liberia.</p>

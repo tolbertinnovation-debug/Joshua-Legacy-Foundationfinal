@@ -24,7 +24,7 @@ MENU = [
     ("Foundation", [
         ("index.html", "Home"), ("about.html", "About us"), ("team.html", "Our team"),
         ("corporate-profile.html", "Corporate profile"), ("goals.html", "Our goals"),
-        ("impact.html", "Impact"), ("about.html#partners", "Partners"),
+        ("impact.html", "Impact"),
     ]),
     ("Our work", [
         ("stemach.html", "STEMACH"), ("heritage.html", "Heritage Community Development"),
@@ -45,7 +45,7 @@ PARENT = {
     "impact.html": "about.html", "heritage.html": "culture.html", "identity-project.html": "projects.html",
     "stories.html": "news.html", "programs.html": "projects.html", "addition.html": "projects.html", "flagship.html": "projects.html",
 }
-PAGES = [h for _, links in MENU for h, _ in links if "#" not in h] + [
+PAGES = [h for _, links in MENU for h, _ in links] + [
     "addition.html", "challenge.html", "get-in-touch.html", "support-donate.html",
 ]
 
