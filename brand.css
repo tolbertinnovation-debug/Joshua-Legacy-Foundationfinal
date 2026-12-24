@@ -742,9 +742,4 @@ main:has(> .band:not(.on-purple):last-child) + .site-footer::before { content: '
 @media (prefers-reduced-motion: no-preference) and (max-width: 960px) { .arch::before { animation-name: fadein; } }
 @keyframes fadein { from { opacity: 0; } }
 
-/* Testimonials */
-.voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 3rem clamp(2rem, 5vw, 5rem); margin-top: 3rem; }
-.voices figure { margin: 0; border-top: 3px solid var(--gold); padding-top: 1rem; }
-.voices blockquote { margin: 0; }
-.voices figcaption { margin-top: 1.25rem; font-weight: 600; color: var(--gold-ink); }
 #main .contact-form .form-group label { font-size: 1rem; }
