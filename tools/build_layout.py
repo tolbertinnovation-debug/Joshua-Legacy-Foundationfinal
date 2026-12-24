@@ -33,7 +33,7 @@ MENU = [
     ]),
     ("Take part", [
         ("get-involved.html", "Get involved"), ("support.html", "Support us"),
-        ("news.html", "News &amp; Events"), ("stories.html", "Stories"),
+        ("news.html", "News &amp; Events"), ("stories.html", "Youth pathways"),
         ("contact.html", "Contact us"),
     ]),
 ]
