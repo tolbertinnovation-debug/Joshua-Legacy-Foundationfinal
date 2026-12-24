@@ -16,34 +16,36 @@ PRIMARY = [
     ("stemach.html", "STEMACH"),
     ("culture.html", "Culture"),
     ("community.html", "Community"),
-    ("flagship.html", "Flagship Initiatives"),
+    ("projects.html", "Projects"),
+    ("testimonials.html", "Testimonials"),
     ("news.html", "News"),
 ]
 MENU = [
     ("Foundation", [
         ("index.html", "Home"), ("about.html", "About us"), ("team.html", "Our team"),
         ("corporate-profile.html", "Corporate profile"), ("goals.html", "Our goals"),
-        ("impact.html", "Impact"),
+        ("impact.html", "Impact"), ("about.html#partners", "Partners"),
     ]),
     ("Our work", [
         ("stemach.html", "STEMACH"), ("heritage.html", "Heritage Community Development"),
         ("culture.html", "Culture &amp; Heritage"), ("community.html", "Community Transformation"),
-        ("flagship.html", "Flagship Initiatives"), ("programs.html", "Programs &amp; Projects"),
+        ("projects.html", "Projects"), ("flagship.html", "Flagship Initiatives"),
+        ("programs.html", "Programs"),
         ("identity-project.html", "Identity Project"),
     ]),
     ("Take part", [
         ("get-involved.html", "Get involved"), ("support.html", "Support us"),
-        ("news.html", "News &amp; Events"), ("stories.html", "Youth pathways"),
+        ("news.html", "News &amp; Events"), ("testimonials.html", "Testimonials"), ("stories.html", "Youth pathways"),
         ("contact.html", "Contact us"),
     ]),
 ]
 # Pages reached from the ones above; they highlight their parent in the header
 PARENT = {
     "team.html": "about.html", "corporate-profile.html": "about.html", "goals.html": "about.html",
-    "impact.html": "about.html", "heritage.html": "culture.html", "identity-project.html": "culture.html",
-    "stories.html": "news.html", "programs.html": "flagship.html", "addition.html": "flagship.html",
+    "impact.html": "about.html", "heritage.html": "culture.html", "identity-project.html": "projects.html",
+    "stories.html": "news.html", "programs.html": "projects.html", "addition.html": "projects.html", "flagship.html": "projects.html",
 }
-PAGES = [h for _, links in MENU for h, _ in links] + [
+PAGES = [h for _, links in MENU for h, _ in links if "#" not in h] + [
     "addition.html", "challenge.html", "get-in-touch.html", "support-donate.html",
 ]
 
